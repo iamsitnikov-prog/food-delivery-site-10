@@ -3,6 +3,10 @@ import CalcField from "./CalcField";
 import CalcToggle from "./CalcToggle";
 import CalcCheck from "./CalcCheck";
 import { money, type CompareInput, type CompareResult, type OwnMode } from "@/lib/compare";
+import { MONTHS, daysInMonth } from "@/lib/calc";
+
+const CURRENT_YEAR = new Date().getFullYear();
+const YEARS = [CURRENT_YEAR - 1, CURRENT_YEAR, CURRENT_YEAR + 1];
 
 type Props = {
   input: CompareInput;
@@ -18,6 +22,44 @@ const CompareInputs = ({ input, r, set, flag, onOwnMode, onYandexKnowOrders }: P
 
   return (
     <div className="mt-6 space-y-5">
+      <div className="rounded-2xl border border-cream/15 p-4 md:p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <span className="text-[max(12px,0.9em)] font-medium text-cream">Период расчёта</span>
+          <span className="text-[max(12px,0.85em)] text-cream-muted">
+            {daysInMonth(input.periodMonth, input.periodYear)} дней в месяце
+          </span>
+        </div>
+        <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
+          <select
+            aria-label="Месяц"
+            value={input.periodMonth}
+            onChange={(e) => set("periodMonth")(Number(e.target.value))}
+            className="h-12 rounded-xl border border-cream/20 bg-cream/[0.06] px-3 text-[0.95em] font-medium text-cream outline-none transition-colors focus:border-brand"
+          >
+            {MONTHS.map((m, i) => (
+              <option key={m} value={i} className="bg-[#1a1a1a]">
+                {m}
+              </option>
+            ))}
+          </select>
+          <select
+            aria-label="Год"
+            value={input.periodYear}
+            onChange={(e) => set("periodYear")(Number(e.target.value))}
+            className="h-12 rounded-xl border border-cream/20 bg-cream/[0.06] px-3 text-[0.95em] font-medium text-cream outline-none transition-colors focus:border-brand"
+          >
+            {YEARS.map((y) => (
+              <option key={y} value={y} className="bg-[#1a1a1a]">
+                {y}
+              </option>
+            ))}
+          </select>
+        </div>
+        <p className="mt-2 text-[max(12px,0.8em)] leading-snug text-cream-muted">
+          Все месячные суммы считаются на это количество дней, а не на условные 30.
+        </p>
+      </div>
+
       <div className="grid gap-3 md:gap-4 sm:grid-cols-2">
         <CalcField
           label="Средний чек · average check"
@@ -56,7 +98,7 @@ const CompareInputs = ({ input, r, set, flag, onOwnMode, onYandexKnowOrders }: P
             onChange={set("serviceCommission")}
             max={100}
             step={0.5}
-            hint="Ставка при доставке курьерами сервиса — обычно около 35%."
+            hint="Яндекс указывает 29,17% без НДС. С НДС 22% ресторан платит 35,6%."
           />
           <CalcField
             label="Продвижение · ad spend"
@@ -85,7 +127,7 @@ const CompareInputs = ({ input, r, set, flag, onOwnMode, onYandexKnowOrders }: P
               onChange={set("ownCommission")}
               max={100}
               step={0.5}
-              hint="Ставка при работе своими курьерами — обычно около 20%."
+              hint="Яндекс указывает 16,67% без НДС. С НДС 22% ресторан платит 20,3%."
             />
             <CalcField
               label="Продвижение · ad spend"
@@ -184,18 +226,18 @@ const CompareInputs = ({ input, r, set, flag, onOwnMode, onYandexKnowOrders }: P
                   { value: 1, label: "Заказы и сумма" },
                   { value: 0, label: "Только сумма" },
                 ]}
-                hint="Данные берутся из отчёта Яндекс Доставки за месяц."
+                hint="Данные берутся из отчёта Яндекс Доставки за месяц. По ним считаем среднюю стоимость одной доставки и платим её за все заказы месяца: в этой модели всё везёт Яндекс Доставка. «Только сумма» — если она уже за все заказы месяца."
               />
 
               <div className="grid gap-3 md:gap-4 sm:grid-cols-2">
                 {input.yandexKnowOrders && (
                   <CalcField
-                    label="Заказов через Доставку"
+                    label="Заказов в этой сумме"
                     suffix="шт/мес"
                     value={input.yandexOrders}
                     onChange={set("yandexOrders")}
                     step={10}
-                    hint="Сколько заказов за месяц везли курьеры Яндекс Доставки."
+                    hint="Сколько заказов вошло в сумму по отчёту Яндекс Доставки. Нужно, чтобы посчитать среднюю стоимость одной доставки."
                   />
                 )}
                 <CalcField

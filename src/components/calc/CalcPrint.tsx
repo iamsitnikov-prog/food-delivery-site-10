@@ -237,6 +237,9 @@ const CalcPrint = ({ input, r, title, full = true }: Props) => {
             {r.depreciationCost > 0 && (
               <Line label="Амортизация · depreciation" value={`−${money(r.depreciationCost)} ₽`} />
             )}
+            {r.vatPerMonth > 0 && (
+              <Line label={`НДС ${r.vatRatePerMonth}% · VAT`} value={`−${money(r.vatPerMonth)} ₽`} />
+            )}
             <Line label="Прибыль до налогов" value={`${money(r.profitBeforeTax)} ₽`} />
             <Line label={`${r.taxLabel} (${taxLabel})`} value={`−${money(r.taxAmount)} ₽`} />
             <Line label="Чистая прибыль · net profit" value={`${money(r.netProfitPerMonth)} ₽`} accent top />

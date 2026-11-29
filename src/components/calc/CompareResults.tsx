@@ -32,7 +32,7 @@ const CompareResults = ({ r }: { r: CompareResult }) => {
         {r.winner !== "equal" && (
           <p className="mt-2 text-[0.95em] leading-snug text-foreground/80">
             Обгоняет «{r.second.label}» на {money(Math.abs(r.diffPerOrder))} ₽ с заказа — это{" "}
-            {money(Math.abs(r.diffPerMonth) * 12)} ₽ за год.
+            {money(Math.abs(r.diffPerYear))} ₽ за год.
           </p>
         )}
         {r.breakEvenOrders !== null && r.breakEvenOrders > 0 && (

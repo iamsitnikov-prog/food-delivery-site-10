@@ -163,6 +163,9 @@ const CalcOutput = ({ input, r, show }: Props) => {
               muted
             />
           )}
+          {r.vatPerMonth > 0 && (
+            <Row label={`НДС ${r.vatRatePerMonth}% · VAT`} value={`−${money(r.vatPerMonth)} ₽`} muted />
+          )}
           <Row label={r.taxLabel} value={`−${money(r.taxAmount)} ₽`} muted />
           <Row
             label="Чистая прибыль · net profit"
