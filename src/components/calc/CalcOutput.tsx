@@ -218,7 +218,7 @@ const CalcOutput = ({ input, r, show }: Props) => {
           <p className="mt-2 flex gap-2 rounded-xl bg-brand/15 p-3 text-[max(12px,0.86em)] leading-snug text-cream">
             <Icon name="Info" size={16} className="mt-0.5 shrink-0 text-brand" />
             Важно: в доход считается вся сумма заказа, а не то, что пришло после удержаний. При
-            комиссии 35% на счёт поступает примерно половина оборота — а налог считается со всей
+            комиссии 35,6% на счёт поступает примерно половина оборота — а налог считается со всей
             суммы.
           </p>
         </Card>
