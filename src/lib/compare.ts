@@ -1,4 +1,4 @@
-import { money, percent } from "./calc";
+import { money, percent, daysInMonth, daysInYear, COMMISSION_SERVICE, COMMISSION_OWN } from "./calc";
 
 export type OwnMode = "staff" | "yandex";
 
@@ -32,6 +32,9 @@ export type CompareInput = {
   hybridEnabled: boolean;
   hybridCourierCount: number;
   hybridOwnShare: number;
+
+  periodMonth: number;
+  periodYear: number;
 };
 
 export const DEFAULT_COMPARE: CompareInput = {
@@ -40,10 +43,10 @@ export const DEFAULT_COMPARE: CompareInput = {
   foodCost: 30,
   packaging: 60,
 
-  serviceCommission: 35,
+  serviceCommission: COMMISSION_SERVICE,
   serviceAdShare: 15,
 
-  ownCommission: 20,
+  ownCommission: COMMISSION_OWN,
   ownAdShare: 15,
   ownMode: "staff",
 
@@ -64,6 +67,9 @@ export const DEFAULT_COMPARE: CompareInput = {
   hybridEnabled: true,
   hybridCourierCount: 1,
   hybridOwnShare: 70,
+
+  periodMonth: new Date().getMonth(),
+  periodYear: new Date().getFullYear(),
 };
 
 export type ModelResult = {
@@ -90,6 +96,7 @@ export type ModelResult = {
 };
 
 export type CompareResult = {
+  days: number;
   ordersPerMonth: number;
   revenuePerMonth: number;
   service: ModelResult;
@@ -100,6 +107,7 @@ export type CompareResult = {
   second: ModelResult;
   diffPerMonth: number;
   diffPerOrder: number;
+  diffPerYear: number;
   winner: "service" | "own" | "hybrid" | "equal";
   breakEvenOrders: number | null;
   yandexPerOrder: number;
@@ -115,7 +123,9 @@ export const YANDEX_BUTTON_FEE = 2;
 export const calculateCompare = (i: CompareInput): CompareResult => {
   const avgCheck = clamp(i.avgCheck);
   const orders = clamp(i.ordersPerDay);
-  const ordersPerMonth = orders * 30;
+  // Месяц считаем по дням выбранного периода, как на остальных вкладках, а не на условные 30.
+  const days = daysInMonth(i.periodMonth, i.periodYear);
+  const ordersPerMonth = orders * days;
   const revenuePerMonth = avgCheck * ordersPerMonth;
 
   const pct = (share: number) => (avgCheck * clamp(share)) / 100;
@@ -202,7 +212,10 @@ export const calculateCompare = (i: CompareInput): CompareResult => {
     i.ownAdShare,
     !isStaff && i.yandexButtonFee ? pct(YANDEX_BUTTON_FEE) : 0,
     isStaff ? staffCostFull : 0,
-    isStaff ? 0 : clamp(i.yandexTotal),
+    // Модель 2 с Яндекс Доставкой: её курьеры везут все заказы месяца.
+    // Платим среднюю стоимость доставки за каждый заказ, а не сумму из отчёта,
+    // которая может покрывать только часть заказов.
+    isStaff ? 0 : yandexPerOrder * ordersPerMonth,
     paidDeliveryIncome,
     isStaff ? "Низкая комиссия, но зарплаты постоянны" : "Платите только за фактические заказы",
   );
@@ -242,14 +255,17 @@ export const calculateCompare = (i: CompareInput): CompareResult => {
 
   const diffPerMonth = best.profitPerMonth - second.profitPerMonth;
   const diffPerOrder = ordersPerMonth > 0 ? diffPerMonth / ordersPerMonth : 0;
+  // Год — от дневной разницы по реальному числу дней в году, а не «месяц × 12».
+  const diffPerYear = days > 0 ? (diffPerMonth / days) * daysInYear(i.periodYear) : 0;
   const winner: CompareResult["winner"] = Math.abs(diffPerMonth) < 1 ? "equal" : best.key;
 
   const gapPerOrder = own.grossPerOrder - service.grossPerOrder;
   const fixedOwn = isStaff ? staffCostFull - paidDeliveryIncome : 0;
   const breakEvenOrders =
-    isStaff && gapPerOrder > 0 ? Math.ceil(fixedOwn / gapPerOrder / 30) : null;
+    isStaff && gapPerOrder > 0 && days > 0 ? Math.ceil(fixedOwn / gapPerOrder / days) : null;
 
   return {
+    days,
     ordersPerMonth,
     revenuePerMonth,
     service,
@@ -260,6 +276,7 @@ export const calculateCompare = (i: CompareInput): CompareResult => {
     second,
     diffPerMonth,
     diffPerOrder,
+    diffPerYear,
     winner,
     breakEvenOrders,
     yandexPerOrder,

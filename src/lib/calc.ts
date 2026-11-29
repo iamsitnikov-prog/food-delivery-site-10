@@ -84,8 +84,13 @@ export const daysInMonth = (month: number, year: number) =>
 export const daysInYear = (year: number) =>
   (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 366 : 365;
 
-export const COMMISSION_SERVICE = 35;
-export const COMMISSION_OWN = 20;
+// Яндекс указывает комиссию без НДС: 29,17% при доставке курьерами сервиса
+// и 16,67% при своей доставке. Сверху начисляется НДС 22%, и ресторан без НДС
+// платит его из своих денег: 29,17% × 1,22 = 35,6%, 16,67% × 1,22 = 20,3%.
+export const COMMISSION_SERVICE_NET = 29.17;
+export const COMMISSION_OWN_NET = 16.67;
+export const COMMISSION_SERVICE = 35.6;
+export const COMMISSION_OWN = 20.3;
 export const YANDEX_DELIVERY_FEE = 2;
 export const INSURANCE_RATE_DEFAULT = 30;
 
@@ -184,6 +189,12 @@ export const SUBSCRIPTION_PLANS: {
 export const businessFixedFee = (restaurants: number): number => {
   const n = Math.max(1, Math.round(restaurants || 1));
   return BUSINESS_BASE_FEE + Math.max(0, n - BUSINESS_BASE_COUNT) * BUSINESS_EXTRA_FEE;
+};
+
+// Доля фиксированной платы на один ресторан сети: плата за всю сеть, делённая на число ресторанов.
+export const businessFixedFeePerRestaurant = (restaurants: number): number => {
+  const n = Math.max(1, Math.round(restaurants || 1));
+  return businessFixedFee(n) / n;
 };
 
 export const DEFAULTS: CalcInput = {
@@ -367,6 +378,8 @@ export type CalcResult = {
   taxAmount: number;
   taxLabel: string;
   taxNote: string;
+  vatPerMonth: number;
+  vatRatePerMonth: number;
   netProfitPerMonth: number;
   netMarginPercent: number;
   breakEvenOrders: number;
@@ -615,8 +628,10 @@ export const calculate = (input: CalcInput): CalcResult => {
       commissionUnit: input.commissionUnit,
       subscriptionShare: input.subscriptionPlan === "none" ? 0 : input.subscriptionShare,
       subscriptionUnit: input.subscriptionUnit,
+      // Фиксированная плата «Бизнеса» берётся за всю сеть, а считаем мы один
+      // ресторан: на его заказы ложится только его доля.
       subscriptionFixedPerMonth:
-        input.subscriptionPlan === "business" ? businessFixedFee(input.restaurantCount) : 0,
+        input.subscriptionPlan === "business" ? businessFixedFeePerRestaurant(input.restaurantCount) : 0,
       deliveryFeeShare:
         input.deliveryType === "own" && input.useYandexDelivery ? YANDEX_DELIVERY_FEE : 0,
       adShare: input.aggAdShare,
@@ -740,25 +755,36 @@ export const calculate = (input: CalcInput): CalcResult => {
 
   const ebitda = grossProfitPerMonth - operatingTotal;
   const ebitdaPercent = revenuePerMonth > 0 ? (ebitda / revenuePerMonth) * 100 : 0;
-  const profitBeforeTax = ebitda - depreciationCost;
+
+  // НДС на УСН: если доход за год выше порога, с каждого заказа платится НДС
+  // (5% или 7% без вычетов, ставка уже внутри цены). Это не доход ресторана:
+  // вычитаем его из прибыли и не включаем в базу УСН.
+  // На ОСНО НДС 22% считается с вычетами и в этот расчёт не входит.
+  const vat = getVatTier(revenuePerYear);
+  const usnMode = input.taxMode === "usn6" || input.taxMode === "usn15";
+  const vatRatePerMonth = usnMode ? vat.rate : 0;
+  const vatPerMonth =
+    vatRatePerMonth > 0 ? (revenuePerMonth * vatRatePerMonth) / (100 + vatRatePerMonth) : 0;
+  const incomePerMonth = revenuePerMonth - vatPerMonth;
+  const profitBeforeTax = ebitda - depreciationCost - vatPerMonth;
 
   let taxAmount = 0;
   let taxLabel = "без налога";
   let taxNote = "Налог на прибыль в расчёте не учитывается.";
 
   if (input.taxMode === "usn6") {
-    const raw = revenuePerMonth * 0.06;
+    const raw = incomePerMonth * 0.06;
     const reduction = Math.min(insuranceCost, raw / 2);
     taxAmount = raw - reduction;
     taxLabel = "УСН 6%";
     taxNote =
       insuranceCost > 0
-        ? `Налог считается со всего оборота (${money(revenuePerMonth)} ₽), а не с того, что пришло на счёт. Уменьшен на страховые взносы, но не более чем наполовину.`
-        : `Налог считается со всего оборота (${money(revenuePerMonth)} ₽), включая комиссию сервиса, — а не с суммы, поступившей на счёт.`;
+        ? `Налог считается со всего оборота (${money(incomePerMonth)} ₽${vatPerMonth > 0 ? " без НДС" : ""}), а не с того, что пришло на счёт. Уменьшен на страховые взносы, но не более чем наполовину.`
+        : `Налог считается со всего оборота (${money(incomePerMonth)} ₽${vatPerMonth > 0 ? " без НДС" : ""}), включая комиссию сервиса, — а не с суммы, поступившей на счёт.`;
   } else if (input.taxMode === "usn15") {
     const base = Math.max(profitBeforeTax, 0);
     const calculated = base * 0.15;
-    const minimal = revenuePerMonth * 0.01;
+    const minimal = incomePerMonth * 0.01;
     taxAmount = Math.max(calculated, minimal);
     taxLabel = "УСН 15%";
     taxNote =
@@ -784,7 +810,6 @@ export const calculate = (input: CalcInput): CalcResult => {
       ? Math.ceil((operatingTotal + depreciationCost) / days / profitPerOrder)
       : 0;
 
-  const vat = getVatTier(revenuePerYear);
   const vatAmountPerYear = vat.rate > 0 ? (revenuePerYear * vat.rate) / (100 + vat.rate) : 0;
 
   const remaining = VAT_FREE_LIMIT - revenuePerYear;
@@ -832,6 +857,8 @@ export const calculate = (input: CalcInput): CalcResult => {
     operatingTotal,
     ebitda,
     ebitdaPercent,
+    vatPerMonth,
+    vatRatePerMonth,
     profitBeforeTax,
     taxAmount,
     taxLabel,

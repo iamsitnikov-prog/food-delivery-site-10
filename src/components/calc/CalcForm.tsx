@@ -12,6 +12,7 @@ import {
   AD_BASES,
   PLATFORMS,
   businessFixedFee,
+  businessFixedFeePerRestaurant,
   type CalcInput,
   type SubscriptionPlan,
   type AdBase,
@@ -147,10 +148,10 @@ const CalcForm = ({
                 value={input.deliveryType}
                 onChange={setDelivery}
                 options={[
-                  { value: "service" as DeliveryType, label: "Курьеры сервиса — 35%" },
-                  { value: "own" as DeliveryType, label: "Свои курьеры — 20%" },
+                  { value: "service" as DeliveryType, label: "Курьеры сервиса — 35,6%" },
+                  { value: "own" as DeliveryType, label: "Свои курьеры — 20,3%" },
                 ]}
-                hint="От способа доставки зависит ставка комиссии: курьерами сервиса — около 35%, своими силами — около 20%."
+                hint="От способа доставки зависит ставка комиссии. Яндекс указывает её без НДС: 29,17% курьерами сервиса и 16,67% своими силами. С НДС 22% ресторан платит 35,6% и 20,3%."
               />
 
               {input.deliveryType === "own" && (
@@ -182,13 +183,18 @@ const CalcForm = ({
                     value={input.restaurantCount}
                     onChange={set("restaurantCount")}
                     step={1}
-                    hint="Фиксированная часть тарифа «Бизнес» — стоимость личного менеджера: 1 333 ₽ + НДС в месяц за первые три ресторана и 583 ₽ за каждый следующий (НДС на доплату не начисляется). В расчёте 1 626 ₽ с НДС и 583 ₽."
+                    hint="Фиксированная часть тарифа «Бизнес» — стоимость личного менеджера: 1 333 ₽ + НДС в месяц за первые три ресторана и 583 ₽ за каждый следующий (НДС на доплату не начисляется). В расчёте 1 626 ₽ с НДС и 583 ₽. Это плата за всю сеть, поэтому на заказы считаемого ресторана ложится только его доля."
                   />
                   <div className="flex flex-col justify-center rounded-2xl bg-cream/5 px-4 py-3">
-                    <span className="text-[max(12px,0.82em)] text-cream-muted">фиксированная часть</span>
+                    <span className="text-[max(12px,0.82em)] text-cream-muted">фиксированная часть на этот ресторан</span>
                     <span className="mt-0.5 font-display text-[1.25em] font-semibold text-brand">
-                      {money(businessFixedFee(input.restaurantCount))} ₽/мес
+                      {money(businessFixedFeePerRestaurant(input.restaurantCount))} ₽/мес
                     </span>
+                    {Math.max(1, Math.round(input.restaurantCount || 1)) > 1 && (
+                      <span className="mt-0.5 text-[max(12px,0.8em)] text-cream-muted">
+                        за всю сеть {money(businessFixedFee(input.restaurantCount))} ₽/мес
+                      </span>
+                    )}
                   </div>
                 </div>
               )}
