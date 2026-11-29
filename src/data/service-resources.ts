@@ -48,7 +48,7 @@ export const SERVICE_RESOURCES: Record<string, ResourceLink[]> = {
     BLOG("oferta-yandex-eda-razbor", "Разбор оферты Яндекс Еды", "Что подписываете при подключении"),
     COMPARE,
     CHECK("zapusk-na-agregatore", "Чек-лист запуска", "Что сделать до первого заказа"),
-    GLOSSARY("komissiya", "Комиссия агрегатора", "Почему ставка 35% или 20%"),
+    GLOSSARY("komissiya", "Комиссия агрегатора", "Почему ставка 35,6% или 20,3%"),
   ],
   "nastroyka-vendora": [
     BLOG("yandex-eda-integratsiya-iiko", "Интеграция с iiko, r_keeper и 1С", "Как подключить кассу к Яндекс Еде"),

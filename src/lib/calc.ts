@@ -17,6 +17,8 @@ export type CalcInput = {
   subscriptionUnit: Unit;
   restaurantCount: number;
   useYandexDelivery: boolean;
+  /** Доля заказов своей доставки, которые повезли курьеры Яндекс Доставки по кнопке, % */
+  yandexDeliveryShare: number;
   marketingShare: number;
   aggAdShare: number;
   aggAdUnit: Unit;
@@ -210,6 +212,7 @@ export const DEFAULTS: CalcInput = {
   subscriptionUnit: "percent",
   restaurantCount: 1,
   useYandexDelivery: false,
+  yandexDeliveryShare: 30,
   marketingShare: 0,
   aggAdShare: 15,
   aggAdUnit: "percent",
@@ -632,8 +635,12 @@ export const calculate = (input: CalcInput): CalcResult => {
       // ресторан: на его заказы ложится только его доля.
       subscriptionFixedPerMonth:
         input.subscriptionPlan === "business" ? businessFixedFeePerRestaurant(input.restaurantCount) : 0,
+      // 2% удерживают только с заказов, которые повезли курьеры Яндекс Доставки
+      // по кнопке, поэтому ставка умножается на их долю.
       deliveryFeeShare:
-        input.deliveryType === "own" && input.useYandexDelivery ? YANDEX_DELIVERY_FEE : 0,
+        input.deliveryType === "own" && input.useYandexDelivery
+          ? (YANDEX_DELIVERY_FEE * Math.min(100, Math.max(0, input.yandexDeliveryShare ?? 100))) / 100
+          : 0,
       adShare: input.aggAdShare,
       adUnit: input.aggAdUnit,
       adReach: input.aggAdBase === "promoted" ? input.aggAdReach : 100,
