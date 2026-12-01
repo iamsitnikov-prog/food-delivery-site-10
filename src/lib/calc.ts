@@ -94,9 +94,8 @@ export const COMMISSION_OWN_NET = 16.67;
 export const COMMISSION_SERVICE = 35.6;
 export const COMMISSION_OWN = 20.3;
 export const YANDEX_DELIVERY_FEE = 2;
-// Ultima: вместо обычной комиссии ставка на выбор ресторана, без НДС 1,67% или 4,17%
-// (бывшие 2% и 5% с НДС 20%). С НДС 22%: 2,04% и 5,09%. Доставляют только курьеры сервиса,
-// отдельных маркетинговых услуг нет.
+// Ultima: сверху к обычной комиссии ставка на выбор ресторана, без НДС 1,67% или 4,17%
+// (бывшие 2% и 5% с НДС 20%). С НДС 22%: 2,04% и 5,09%. Доставляют только курьеры сервиса.
 export const ULTIMA_RATES: Record<number, { net: string; gross: number }> = {
   2: { net: "1,67%", gross: 2.04 },
   5: { net: "4,17%", gross: 5.09 },
@@ -139,7 +138,7 @@ export const PLATFORMS: { value: Platform; label: string; hint: string }[] = [
   {
     value: "ultima",
     label: "Ultima.Еда",
-    hint: "Отдельная витрина для ресторанов премиального сегмента. Доставляют только курьеры сервиса, вместо обычной комиссии ставка на выбор ресторана: 1,67% + НДС или 4,17% + НДС (с НДС 22% это 2,04% и 5,09%).",
+    hint: "Отдельная витрина для ресторанов премиального сегмента. Доставляют только курьеры сервиса. Сверху к комиссии ставка на выбор ресторана: 1,67% + НДС или 4,17% + НДС (с НДС 22% это 2,04% и 5,09%).",
   },
 ];
 
@@ -654,8 +653,8 @@ export const calculate = (input: CalcInput): CalcResult => {
       adReach: input.aggAdBase === "promoted" ? input.aggAdReach : 100,
       promoShare: input.aggPromoShare,
       promoUnit: input.aggPromoUnit,
-      // В Ultima ставка уже в поле комиссии, отдельной строки маркетинга нет.
-      marketingShare: 0,
+      // Ставка Ultima сверху к комиссии, с НДС: 2,04% или 5,09%.
+      marketingShare: input.platform === "ultima" ? ultimaRate(input.marketingShare) : 0,
       refundShare: input.refundShare,
       refundUnit: input.refundUnit,
       penaltyShare: input.penaltyShare,

@@ -9,7 +9,6 @@ import {
   DEFAULTS,
   COMMISSION_SERVICE,
   COMMISSION_OWN,
-  ultimaRate,
   SUBSCRIPTION_RATE,
   type CalcInput,
   type SubscriptionPlan,
@@ -55,7 +54,7 @@ const Calculator = ({ mode = "all", hideCta = false }: { mode?: CalcMode; hideCt
   };
 
   const setUltimaTier = (v: number) => {
-    setInput((p) => ({ ...p, marketingShare: v, commission: ultimaRate(v), commissionUnit: "percent" }));
+    setInput((p) => ({ ...p, marketingShare: v }));
     reachGoal("calc_use", { mode, field: "ultimaTier" });
   };
 
@@ -87,12 +86,7 @@ const Calculator = ({ mode = "all", hideCta = false }: { mode?: CalcMode; hideCt
       marketingShare: v === "ultima" ? (p.marketingShare === 5 ? 5 : 2) : 0,
       deliveryType: v === "ultima" ? "service" : p.deliveryType,
       useYandexDelivery: v === "ultima" ? false : p.useYandexDelivery,
-      commission:
-        v === "ultima"
-          ? ultimaRate(p.marketingShare === 5 ? 5 : 2)
-          : p.deliveryType === "own" && p.platform !== "ultima"
-            ? COMMISSION_OWN
-            : COMMISSION_SERVICE,
+      commission: v === "ultima" ? COMMISSION_SERVICE : p.deliveryType === "own" ? COMMISSION_OWN : COMMISSION_SERVICE,
       commissionUnit: "percent",
     }));
     reachGoal("calc_use", { mode, field: "platform" });
