@@ -9,6 +9,7 @@ import {
   DEFAULTS,
   COMMISSION_SERVICE,
   COMMISSION_OWN,
+  ultimaRate,
   SUBSCRIPTION_RATE,
   type CalcInput,
   type SubscriptionPlan,
@@ -53,6 +54,11 @@ const Calculator = ({ mode = "all", hideCta = false }: { mode?: CalcMode; hideCt
     reachGoal("calc_use", { mode, field: "deliveryType" });
   };
 
+  const setUltimaTier = (v: number) => {
+    setInput((p) => ({ ...p, marketingShare: v, commission: ultimaRate(v), commissionUnit: "percent" }));
+    reachGoal("calc_use", { mode, field: "ultimaTier" });
+  };
+
   const setYandexDelivery = (v: number) => {
     setInput((p) => ({ ...p, useYandexDelivery: v === 1 }));
     reachGoal("calc_use", { mode, field: "useYandexDelivery" });
@@ -77,7 +83,17 @@ const Calculator = ({ mode = "all", hideCta = false }: { mode?: CalcMode; hideCt
     setInput((p) => ({
       ...p,
       platform: v,
-      marketingShare: v === "ultima" ? (p.marketingShare > 0 ? p.marketingShare : 2) : 0,
+      // marketingShare хранит выбранную ставку Ultima: 2 или 5 (1,67% или 4,17% + НДС).
+      marketingShare: v === "ultima" ? (p.marketingShare === 5 ? 5 : 2) : 0,
+      deliveryType: v === "ultima" ? "service" : p.deliveryType,
+      useYandexDelivery: v === "ultima" ? false : p.useYandexDelivery,
+      commission:
+        v === "ultima"
+          ? ultimaRate(p.marketingShare === 5 ? 5 : 2)
+          : p.deliveryType === "own" && p.platform !== "ultima"
+            ? COMMISSION_OWN
+            : COMMISSION_SERVICE,
+      commissionUnit: "percent",
     }));
     reachGoal("calc_use", { mode, field: "platform" });
   };
@@ -123,6 +139,7 @@ const Calculator = ({ mode = "all", hideCta = false }: { mode?: CalcMode; hideCt
             setUnit={setUnit}
             setDelivery={setDelivery}
             setYandexDelivery={setYandexDelivery}
+            setUltimaTier={setUltimaTier}
             setTaxMode={setTaxMode}
             setSubscriptionPlan={setSubscriptionPlan}
             setAdBase={setAdBase}

@@ -33,6 +33,7 @@ type Props = {
   setUnit: (key: keyof CalcInput) => (u: Unit) => void;
   setDelivery: (v: DeliveryType) => void;
   setYandexDelivery: (v: number) => void;
+  setUltimaTier: (v: number) => void;
   setTaxMode: (v: TaxMode) => void;
   setSubscriptionPlan: (v: SubscriptionPlan) => void;
   setAdBase: (v: AdBase) => void;
@@ -52,6 +53,7 @@ const CalcForm = ({
   setUnit,
   setDelivery,
   setYandexDelivery,
+  setUltimaTier,
   setTaxMode,
   setSubscriptionPlan,
   setAdBase,
@@ -143,39 +145,54 @@ const CalcForm = ({
 
           {!isVat && (
             <>
-              <CalcToggle
-                label="Кто доставляет"
-                value={input.deliveryType}
-                onChange={setDelivery}
-                options={[
-                  { value: "service" as DeliveryType, label: "Курьеры сервиса — 35,6%" },
-                  { value: "own" as DeliveryType, label: "Свои курьеры — 20,3%" },
-                ]}
-                hint="От способа доставки зависит ставка комиссии. Яндекс указывает её без НДС: 29,17% курьерами сервиса и 16,67% своими силами. С НДС 22% ресторан платит 35,6% и 20,3%."
-              />
-
-              {input.deliveryType === "own" && (
+              {input.platform === "ultima" ? (
                 <CalcToggle
-                  label="Кнопка вызова Яндекс Доставки"
-                  value={input.useYandexDelivery ? 1 : 0}
-                  onChange={setYandexDelivery}
+                  label="Ставка Ultima"
+                  value={input.marketingShare === 5 ? 5 : 2}
+                  onChange={setUltimaTier}
                   options={[
-                    { value: 0, label: "Не используем" },
-                    { value: 1, label: "Используем — +2%" },
+                    { value: 2, label: "1,67% + НДС" },
+                    { value: 5, label: "4,17% + НДС" },
                   ]}
-                  hint="Удерживают 2% с заказов, которые повезли курьеры Яндекс Доставки. Остальные заказы своей доставки без доплаты."
+                  hint="В Ultima доставляют только курьеры сервиса, а вместо обычной комиссии действует ставка на выбор ресторана: 1,67% + НДС или 4,17% + НДС от суммы заказа. С НДС 22% это 2,04% и 5,09%. Отдельных маркетинговых услуг нет."
                 />
-              )}
+              ) : (
+                <>
+                <CalcToggle
+                  label="Кто доставляет"
+                  value={input.deliveryType}
+                  onChange={setDelivery}
+                  options={[
+                    { value: "service" as DeliveryType, label: "Курьеры сервиса — 35,6%" },
+                    { value: "own" as DeliveryType, label: "Свои курьеры — 20,3%" },
+                  ]}
+                  hint="От способа доставки зависит ставка комиссии. Яндекс указывает её без НДС: 29,17% курьерами сервиса и 16,67% своими силами. С НДС 22% ресторан платит 35,6% и 20,3%."
+                />
 
-              {input.deliveryType === "own" && input.useYandexDelivery && (
-                <CalcField
-                  label="Доля заказов через кнопку"
-                  suffix="%"
-                  value={input.yandexDeliveryShare}
-                  onChange={set("yandexDeliveryShare")}
-                  step={5}
-                  hint="Сколько заказов из своей доставки повезли курьеры Яндекс Доставки по кнопке. 2% берутся только с них: при 30% это 0,6% от всей выручки."
-                />
+                {input.deliveryType === "own" && (
+                  <CalcToggle
+                    label="Кнопка вызова Яндекс Доставки"
+                    value={input.useYandexDelivery ? 1 : 0}
+                    onChange={setYandexDelivery}
+                    options={[
+                      { value: 0, label: "Не используем" },
+                      { value: 1, label: "Используем — +2%" },
+                    ]}
+                    hint="Удерживают 2% с заказов, которые повезли курьеры Яндекс Доставки. Остальные заказы своей доставки без доплаты."
+                  />
+                )}
+
+                {input.deliveryType === "own" && input.useYandexDelivery && (
+                  <CalcField
+                    label="Доля заказов через кнопку"
+                    suffix="%"
+                    value={input.yandexDeliveryShare}
+                    onChange={set("yandexDeliveryShare")}
+                    step={5}
+                    hint="Сколько заказов из своей доставки повезли курьеры Яндекс Доставки по кнопке. 2% берутся только с них: при 30% это 0,6% от всей выручки."
+                  />
+                )}
+                </>
               )}
 
               <CalcToggle
@@ -217,19 +234,6 @@ const CalcForm = ({
                 options={AD_BASES.map((b) => ({ value: b.value, label: b.label }))}
                 hint={AD_BASES.find((b) => b.value === input.aggAdBase)?.hint}
               />
-
-              {input.platform === "ultima" && (
-                <CalcToggle
-                  label="Маркетинговые услуги Ultima"
-                  value={input.marketingShare}
-                  onChange={set("marketingShare")}
-                  options={[
-                    { value: 2, label: "2%" },
-                    { value: 5, label: "5%" },
-                  ]}
-                  hint="В Ultima.Еда сервис оказывает маркетинговые услуги на выбор ресторана — 2% или 5% от стоимости заказа. Списываются дополнительно к комиссии."
-                />
-              )}
 
               <div className="grid gap-3 md:gap-4 sm:grid-cols-2">
                 <CalcField

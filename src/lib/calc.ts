@@ -94,6 +94,14 @@ export const COMMISSION_OWN_NET = 16.67;
 export const COMMISSION_SERVICE = 35.6;
 export const COMMISSION_OWN = 20.3;
 export const YANDEX_DELIVERY_FEE = 2;
+// Ultima: вместо обычной комиссии ставка на выбор ресторана, без НДС 1,67% или 4,17%
+// (бывшие 2% и 5% с НДС 20%). С НДС 22%: 2,04% и 5,09%. Доставляют только курьеры сервиса,
+// отдельных маркетинговых услуг нет.
+export const ULTIMA_RATES: Record<number, { net: string; gross: number }> = {
+  2: { net: "1,67%", gross: 2.04 },
+  5: { net: "4,17%", gross: 5.09 },
+};
+export const ultimaRate = (tier: number): number => (ULTIMA_RATES[tier] ?? ULTIMA_RATES[2]).gross;
 export const INSURANCE_RATE_DEFAULT = 30;
 
 export const TAX_MODES: { value: TaxMode; label: string; hint: string }[] = [
@@ -126,12 +134,12 @@ export const PLATFORMS: { value: Platform; label: string; hint: string }[] = [
   {
     value: "eda",
     label: "Яндекс Еда",
-    hint: "Обычная витрина Яндекс Еды. Комиссия по договору, маркетинговые услуги Ultima не применяются.",
+    hint: "Обычная витрина Яндекс Еды. Комиссия зависит от того, кто доставляет.",
   },
   {
     value: "ultima",
     label: "Ultima.Еда",
-    hint: "Отдельная витрина для ресторанов премиального сегмента. Дополнительно оплачиваются маркетинговые услуги сервиса — 2% или 5% от заказа на выбор ресторана.",
+    hint: "Отдельная витрина для ресторанов премиального сегмента. Доставляют только курьеры сервиса, вместо обычной комиссии ставка на выбор ресторана: 1,67% + НДС или 4,17% + НДС (с НДС 22% это 2,04% и 5,09%).",
   },
 ];
 
@@ -646,7 +654,8 @@ export const calculate = (input: CalcInput): CalcResult => {
       adReach: input.aggAdBase === "promoted" ? input.aggAdReach : 100,
       promoShare: input.aggPromoShare,
       promoUnit: input.aggPromoUnit,
-      marketingShare: input.platform === "ultima" ? input.marketingShare : 0,
+      // В Ultima ставка уже в поле комиссии, отдельной строки маркетинга нет.
+      marketingShare: 0,
       refundShare: input.refundShare,
       refundUnit: input.refundUnit,
       penaltyShare: input.penaltyShare,
