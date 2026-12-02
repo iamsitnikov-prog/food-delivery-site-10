@@ -10,7 +10,7 @@ export const PRICE_ROWS = [
     name: `Тариф «${p.name}»`,
     kind: p.tag,
     price: p.price,
-    period: "в месяц за 1 точку",
+    period: "в месяц за 1 точку, оплата сразу за 3 месяца",
     to: "/#pricing",
   })),
   ...PAY_PRODUCTS.map((p) => ({
