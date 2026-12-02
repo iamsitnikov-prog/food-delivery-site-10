@@ -203,8 +203,8 @@ const PartnerApply = () => {
             <h2 className="mt-4 font-display text-[1.6em] font-semibold">Анкета отправлена</h2>
             <p className="mt-3 leading-relaxed text-cream-muted">
               Спасибо! Посмотрим анкету и&nbsp;свяжемся с&nbsp;вами. Если что-то захотите поправить, просто напишите нам в&nbsp;Telegram{" "}
-              <a href="https://t.me/sitnikovy1" className="text-brand underline-offset-4 hover:underline">
-                @sitnikovy1
+              <a href="https://t.me/Kovalchuk_dostavka" className="text-brand underline-offset-4 hover:underline">
+                @Kovalchuk_dostavka
               </a>
               .
             </p>
@@ -492,8 +492,8 @@ const PartnerApply = () => {
               {state === "error" && (
                 <p className="mt-3 text-destructive">
                   Не получилось отправить. Попробуйте ещё раз или напишите нам в Telegram{" "}
-                  <a href="https://t.me/sitnikovy1" className="underline">
-                    @sitnikovy1
+                  <a href="https://t.me/Kovalchuk_dostavka" className="underline">
+                    @Kovalchuk_dostavka
                   </a>
                   .
                 </p>

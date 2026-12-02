@@ -98,7 +98,7 @@ const Payment = () => {
     } catch (err) {
       reachGoal("pay_error", { product: code });
       const msg = err instanceof Error && err.message !== "failed" ? err.message : "";
-      setErrors({ form: msg || "Не получилось перейти к оплате. Попробуйте ещё раз или позвоните: +7 931 002-82-22" });
+      setErrors({ form: msg || "Не получилось перейти к оплате. Попробуйте ещё раз или позвоните: +7 925 006-86-48" });
       setLoading(false);
     }
   };
@@ -196,7 +196,7 @@ const Payment = () => {
                   <Link to="/#lead" className="rounded-xl bg-brand px-6 py-4 font-medium text-foreground">
                     оставить заявку
                   </Link>
-                  <a href="https://t.me/sitnikovy1" className="rounded-xl border border-cream/30 px-6 py-4 font-medium">
+                  <a href="https://t.me/Kovalchuk_dostavka" className="rounded-xl border border-cream/30 px-6 py-4 font-medium">
                     написать в Telegram
                   </a>
                 </div>
@@ -321,7 +321,7 @@ const Payment = () => {
         </div>
 
         <p className="mt-10 text-[max(12px,0.86em)] text-foreground/70">
-          Исполнитель: ИП Ситников Юрий Сергеевич, ИНН {SELLER_INN}{SELLER_OGRNIP ? `, ОГРНИП ${SELLER_OGRNIP}` : ""} · +7 931 002-82-22 · info@agregatory.pro ·{" "}
+          Исполнитель: ИП Ситников Юрий Сергеевич, ИНН {SELLER_INN}{SELLER_OGRNIP ? `, ОГРНИП ${SELLER_OGRNIP}` : ""} · +7 925 006-86-48 · info@agregatory.pro ·{" "}
           <Link to="/oferta" className="underline underline-offset-2">публичная оферта</Link>
         </p>
       </div>

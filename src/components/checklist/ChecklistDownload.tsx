@@ -100,7 +100,7 @@ const ChecklistDownload = ({ page }: { page: ChecklistPage }) => {
       reachGoal("lead_error");
       toast({
         title: "Не удалось отправить",
-        description: "Позвоните нам: +7 931 002-82-22",
+        description: "Позвоните нам: +7 925 006-86-48",
         variant: "destructive",
       });
     } finally {

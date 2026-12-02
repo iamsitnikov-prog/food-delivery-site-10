@@ -85,10 +85,10 @@ const PageNotFound = () => {
               <Icon name="ArrowRight" size={18} />
             </Link>
             <a
-              href="tel:+79310028222"
+              href="tel:+79250068648"
               className="text-[0.95em] text-muted-foreground hover:text-foreground"
             >
-              +7 931 002-82-22
+              +7 925 006-86-48
             </a>
           </div>
         </section>

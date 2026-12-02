@@ -6,13 +6,13 @@ import Icon from "@/components/ui/icon";
 import { NAV, USEFUL_LINKS } from "./Header";
 
 const CONTACTS = [
-  { icon: "Phone", label: "телефон", value: "+7 931 002-82-22", href: "tel:+79310028222" },
-  { icon: "Send", label: "телеграм", value: "@sitnikovy1", href: "https://t.me/sitnikovy1" },
+  { icon: "Phone", label: "телефон", value: "+7 925 006-86-48", href: "tel:+79250068648" },
+  { icon: "Send", label: "телеграм", value: "@Kovalchuk_dostavka", href: "https://t.me/Kovalchuk_dostavka" },
 ];
 
 const MESSENGERS = [
-  { icon: "MessageCircle", label: "whatsapp", href: "https://wa.me/79310028222" },
-  { icon: "MessagesSquare", label: "max", href: "https://max.ru/u/79310028222" },
+  { icon: "MessageCircle", label: "whatsapp", href: "https://wa.me/79250068648" },
+  { icon: "MessagesSquare", label: "max", href: "https://max.ru/u/79250068648" },
 ];
 
 const Contacts = () => {

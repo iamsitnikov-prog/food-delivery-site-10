@@ -12,7 +12,7 @@ const ChecklistPrint = ({ page }: { page: ChecklistPage }) => (
       <div style={{ fontSize: 18, fontWeight: 700 }}>{page.h1}</div>
       <div style={{ fontSize: 11, marginTop: 4 }}>{page.lead}</div>
       <div style={{ fontSize: 10, marginTop: 6 }}>
-        agregatory.pro · +7 931 002-82-22 · продвижение ресторанов на агрегаторах
+        agregatory.pro · +7 925 006-86-48 · продвижение ресторанов на агрегаторах
       </div>
     </div>
 
@@ -82,7 +82,7 @@ const ChecklistPrint = ({ page }: { page: ChecklistPage }) => (
         ))}
       </div>
       <div style={{ fontSize: 10, marginTop: 10, opacity: 0.8 }}>
-        Бесплатный разбор вашего заведения — agregatory.pro · +7 931 002-82-22
+        Бесплатный разбор вашего заведения — agregatory.pro · +7 925 006-86-48
       </div>
     </div>
   </div>

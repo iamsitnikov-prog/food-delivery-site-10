@@ -61,7 +61,7 @@ const PaymentResult = () => {
   } else if (order?.status === "canceled") {
     icon = "CircleX";
     title = "оплата не прошла";
-    text = "Деньги не списаны. Попробуйте ещё раз, оплатите другой картой или через СБП. Если не получается, позвоните: +7 931 002-82-22.";
+    text = "Деньги не списаны. Попробуйте ещё раз, оплатите другой картой или через СБП. Если не получается, позвоните: +7 925 006-86-48.";
   } else if (order?.status === "pending") {
     icon = "Clock";
     title = "ждём подтверждения от банка";
@@ -69,7 +69,7 @@ const PaymentResult = () => {
   } else if (failed) {
     icon = "CircleHelp";
     title = "заказ не найден";
-    text = "Проверьте ссылку или напишите нам, поможем разобраться: +7 931 002-82-22, Telegram @sitnikovy1.";
+    text = "Проверьте ссылку или напишите нам, поможем разобраться: +7 925 006-86-48, Telegram @Kovalchuk_dostavka.";
   }
 
   return (
@@ -96,7 +96,7 @@ const PaymentResult = () => {
                 попробовать ещё раз
               </Link>
             )}
-            <a href="https://t.me/sitnikovy1" className="rounded-xl border border-cream/30 px-6 py-4 font-medium">
+            <a href="https://t.me/Kovalchuk_dostavka" className="rounded-xl border border-cream/30 px-6 py-4 font-medium">
               написать в Telegram
             </a>
           </div>

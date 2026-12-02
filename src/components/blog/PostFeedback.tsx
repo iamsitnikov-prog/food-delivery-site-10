@@ -3,8 +3,8 @@ import Icon from "@/components/ui/icon";
 import { reachGoal } from "@/lib/metrika";
 
 const API = "/api/reactions.php";
-const TELEGRAM = "https://t.me/sitnikovy1";
-const WHATSAPP = "https://wa.me/79310028222";
+const TELEGRAM = "https://t.me/Kovalchuk_dostavka";
+const WHATSAPP = "https://wa.me/79250068648";
 
 const PostFeedback = ({ slug, title }: { slug: string; title: string }) => {
   const [likes, setLikes] = useState<number | null>(null);

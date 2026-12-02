@@ -55,7 +55,7 @@ const SeoLanding = () => {
         provider: {
           "@type": "ProfessionalService",
           name: "agregatory.pro",
-          telephone: "+7 931 002-82-22",
+          telephone: "+7 925 006-86-48",
           employee: PEOPLE.map((p) => ({
             "@type": "Person",
             name: p.name,
@@ -130,8 +130,8 @@ const SeoLanding = () => {
                 <Icon name="CreditCard" size={18} /> оплатить онлайн
               </Link>
             )}
-            <a href="tel:+79310028222" className="text-[0.95em] text-muted-foreground hover:text-foreground">
-              +7 931 002-82-22
+            <a href="tel:+79250068648" className="text-[0.95em] text-muted-foreground hover:text-foreground">
+              +7 925 006-86-48
             </a>
           </div>
           </div>
