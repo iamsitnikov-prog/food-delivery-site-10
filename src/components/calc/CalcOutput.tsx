@@ -201,6 +201,23 @@ const CalcOutput = ({ input, r, show }: Props) => {
             Год считается от дневной выручки за {daysInYear(input.periodYear)} дн. Умножение месяца
             на 12 даёт другую сумму: в месяцах разное число дней.
           </p>
+          {input.otherRevenuePerYear > 0 && (
+            <>
+              <Row
+                label="Остальной доход за год"
+                value={`${money(input.otherRevenuePerYear)} ₽`}
+                muted
+              />
+              <Row label="Весь доход за год" value={`${money(r.vatBasePerYear)} ₽`} />
+            </>
+          )}
+          {Number.isFinite(r.vatFreeLimit) && (
+            <Row
+              label={`Лимит без НДС в ${input.periodYear} году`}
+              value={`${money(r.vatFreeLimit)} ₽`}
+              muted
+            />
+          )}
           <Row label="Ваша ставка НДС" value={r.vat.label} accent />
           {r.vat.rate > 0 && (
             <>
@@ -209,7 +226,11 @@ const CalcOutput = ({ input, r, show }: Props) => {
             </>
           )}
           {r.daysToVatLimit !== null && (
-            <Row label="Лимит будет достигнут через" value={`${money(r.daysToVatLimit)} дн`} muted />
+            <Row
+              label="Лимит будет достигнут с начала года через"
+              value={`${money(r.daysToVatLimit)} дн`}
+              muted
+            />
           )}
           {r.ordersToVatLimit !== null && (
             <Row label="Запас до лимита" value={`${money(r.ordersToVatLimit)} заказов`} muted />
@@ -219,7 +240,9 @@ const CalcOutput = ({ input, r, show }: Props) => {
             <Icon name="Info" size={16} className="mt-0.5 shrink-0 text-brand" />
             Важно: в доход считается вся сумма заказа, а не то, что пришло после удержаний. При
             комиссии 35% на счёт поступает примерно половина оборота — а налог считается со всей
-            суммы.
+            суммы. Лимит считается по всему доходу ИП или компании: зал, самовывоз, все точки и
+            площадки — добавьте их в поле «Остальной доход за год». Расчёт ориентировочный и не
+            заменяет консультацию бухгалтера.
           </p>
         </Card>
       )}

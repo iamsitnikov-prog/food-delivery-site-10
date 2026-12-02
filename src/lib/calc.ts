@@ -68,6 +68,10 @@ export type CalcInput = {
   depreciationPerMonth: number;
   taxMode: TaxMode;
   patentCost: number;
+  /** Ресторан применяет освобождение услуг общепита от НДС (пп. 38 п. 3 ст. 149 НК РФ). */
+  cateringVatExempt: boolean;
+  /** Остальной доход за год вне этого расчёта: зал, самовывоз, другие точки и площадки. */
+  otherRevenuePerYear: number;
   periodMonth: number;
   periodYear: number;
 };
@@ -264,37 +268,87 @@ export const DEFAULTS: CalcInput = {
 
   taxMode: "usn6",
   patentCost: 5000,
+  cateringVatExempt: true,
+  otherRevenuePerYear: 0,
 };
 
+// Пороги НДС на УСН зависят от года.
+//
+// free  — доход, до которого упрощенец освобождён от НДС (ст. 145 НК РФ);
+// five  — до этой суммы можно применять 5% без вычетов;
+// seven — до этой суммы 7%; это же предельный доход для самой УСН.
+//
+// 2025: 60 / 250 / 450 млн. 2026: 20 / 272,5 / 490,5 млн (памятка ФНС
+// «Налоговая реформа для УСН с 01.01.2026»). 2027: порог 20 млн сохранён
+// законом № 228-ФЗ от 04.07.2026 на 2027–2029 годы, лимиты ставок с
+// дефлятором 1,153 — 288,25 и 518,85 млн. До 2025 года НДС на УСН не было.
+// Сверено 02.12.2026 по материалам ФНС и профильных изданий, не по тексту закона.
+export type VatLimits = { free: number; five: number; seven: number };
+
+export const vatLimits = (year: number): VatLimits => {
+  if (year <= 2024) return { free: Infinity, five: Infinity, seven: Infinity };
+  if (year === 2025) return { free: 60_000_000, five: 250_000_000, seven: 450_000_000 };
+  if (year === 2026) return { free: 20_000_000, five: 272_500_000, seven: 490_500_000 };
+  return { free: 20_000_000, five: 288_250_000, seven: 518_850_000 };
+};
+
+// Значения 2026 года — для текстов и обратной совместимости.
 export const VAT_FREE_LIMIT = 20_000_000;
 export const VAT_5_LIMIT = 272_500_000;
 export const VAT_7_LIMIT = 490_500_000;
 
-export type VatTier = { rate: number; label: string; note: string };
+export type VatTier = {
+  rate: number;
+  label: string;
+  note: string;
+  /** Доход выше предела УСН: режим теряется, расчёт налога на УСН неприменим. */
+  usnLost?: boolean;
+  /** НДС не платится благодаря льготе общепита, хотя порог превышен. */
+  exempt?: boolean;
+};
 
-export const getVatTier = (yearRevenue: number): VatTier => {
-  if (yearRevenue <= VAT_FREE_LIMIT)
+const mln = (v: number) =>
+  `${new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 }).format(v / 1_000_000)} млн ₽`;
+
+export const getVatTier = (
+  yearRevenue: number,
+  year: number = new Date().getFullYear(),
+  cateringExempt = false,
+): VatTier => {
+  const l = vatLimits(year);
+  if (yearRevenue <= l.free)
     return {
       rate: 0,
       label: "без НДС",
-      note: "Доход в пределах лимита — НДС платить не нужно.",
+      note:
+        l.free === Infinity
+          ? "До 2025 года на УСН НДС не платили."
+          : `Доход в пределах лимита ${mln(l.free)} — НДС платить не нужно.`,
     };
-  if (yearRevenue <= VAT_5_LIMIT)
+  if (yearRevenue > l.seven)
+    return {
+      rate: 0,
+      label: "УСН теряется",
+      usnLost: true,
+      note: `Доход выше ${mln(l.seven)} — это предел для самой УСН. С месяца превышения применяется общий режим: НДС 22% с вычетами и налог на прибыль. Расчёт налога на УСН ниже для такого дохода неприменим.`,
+    };
+  if (cateringExempt)
+    return {
+      rate: 0,
+      label: "без НДС — льгота общепита",
+      exempt: true,
+      note: `Лимит ${mln(l.free)} превышен, но услуги общепита, включая доставку, освобождены от НДС (пп. 38 п. 3 ст. 149 НК РФ). Условия: доход за прошлый год до 3 млрд ₽, не меньше 70% дохода от общепита и средняя зарплата не ниже отраслевой по региону. В 2026 году упрощенцам с доходом за 2025 год до 60 млн ₽ условие о зарплате не требуется (с 1 апреля по 31 декабря). Проверьте условия с бухгалтером.`,
+    };
+  if (yearRevenue <= l.five)
     return {
       rate: 5,
       label: "5%",
       note: "Пониженная ставка без права на вычет входящего НДС. Можно выбрать 22% с вычетами, если много закупок с НДС.",
     };
-  if (yearRevenue <= VAT_7_LIMIT)
-    return {
-      rate: 7,
-      label: "7%",
-      note: "Пониженная ставка без права на вычет входящего НДС. Альтернатива — 22% с вычетами.",
-    };
   return {
-    rate: 22,
-    label: "22%",
-    note: "Доход превысил лимит для пониженных ставок — применяется общая ставка с правом на вычет.",
+    rate: 7,
+    label: "7%",
+    note: "Пониженная ставка без права на вычет входящего НДС. Альтернатива — 22% с вычетами.",
   };
 };
 
@@ -346,6 +400,9 @@ export type CalcResult = {
   revenuePerDay: number;
   revenuePerMonth: number;
   revenuePerYear: number;
+  /** Доход за год для порога НДС: этот расчёт плюс остальной доход. */
+  vatBasePerYear: number;
+  vatFreeLimit: number;
   payoutPerMonth: number;
   grossProfitPerMonth: number;
   profitPerOrder: number;
@@ -389,6 +446,44 @@ export type CalcResult = {
   daysToVatLimit: number | null;
 };
 
+// Разбор числа, набранного в поле руками.
+//
+// Десятичный разделитель — запятая или точка. Пробелы — разделители тысяч.
+// «1.500» и «1,500» в рублёвом поле — это полторы тысячи, а не полтора рубля:
+// так пишут тысячи в выгрузках и на калькуляторе телефона. Правило: один
+// разделитель, после него ровно три цифры, перед ним 1–3 цифры и не ноль.
+// Для процентов (thousands = false) догадка отключена: «1.250%» — это 1,25%.
+// Несколько разделителей: «1.200.000» — тысячи, «1.234,56» и «1,234.56» —
+// последний разделитель десятичный.
+export const parseAmount = (text: string, thousands = true): number => {
+  const s = text.replace(/[\s\u00a0\u202f]/g, "");
+  if (!/\d/.test(s)) return 0;
+  const seps = s.match(/[.,]/g) ?? [];
+  let normalized: string;
+  if (seps.length === 0) {
+    normalized = s;
+  } else if (seps.length === 1) {
+    const [intPart, fracPart] = s.split(/[.,]/);
+    const looksLikeThousands =
+      thousands && fracPart.length === 3 && /^[1-9]\d{0,2}$/.test(intPart);
+    normalized = looksLikeThousands ? intPart + fracPart : `${intPart || "0"}.${fracPart}`;
+  } else {
+    const allSame = seps.every((c) => c === seps[0]);
+    if (allSame) {
+      normalized = s.replace(/[.,]/g, "");
+    } else {
+      const last = Math.max(s.lastIndexOf("."), s.lastIndexOf(","));
+      normalized = `${s.slice(0, last).replace(/[.,]/g, "")}.${s.slice(last + 1)}`;
+    }
+  }
+  const n = Number(normalized);
+  return Number.isFinite(n) ? n : 0;
+};
+
+// Число для поля ввода: без пробелов, с десятичной запятой, до сотых.
+export const formatAmount = (v: number): string =>
+  Number.isFinite(v) ? String(Math.round(v * 100) / 100).replace(".", ",") : "";
+
 export const money = (v: number, digits = 0) =>
   new Intl.NumberFormat("ru-RU", {
     maximumFractionDigits: digits,
@@ -404,6 +499,50 @@ export const percent = (v: number, digits = 1) =>
   })
     .format(v)
     .replace("-", "\u2212")}%`;
+
+// Строки «на один заказ» для экрана и PDF.
+//
+// Раньше каждая строка округлялась до рубля отдельно, и столбик не сходился
+// с итогом: 427 + 24 + 180 + 12 + 2 давали 555, а «придёт на счёт» — 554.
+// Теперь, если в заказе есть копейки, все строки показываются с копейками,
+// а итоги получаются вычитанием показанных строк — столбик сходится всегда.
+export const orderView = (c: ChannelResult) => {
+  const all = [
+    c.avgCheck, c.serviceFeeRub, c.commissionRub, c.subscriptionRub, c.deliveryFeeRub,
+    c.adRub, c.marketingRub, c.promoRub, c.refundRub, c.penaltyRub,
+    c.foodCostRub, c.packagingRub, c.suppliesRub, c.writeOffRub, c.royaltyRub,
+  ];
+  const hasKopecks = all.some((v) => Math.abs(v - Math.round(v)) >= 0.005);
+  const digits = hasKopecks ? 2 : 0;
+  const k = 10 ** digits;
+  const rd = (v: number) => Math.round(v * k) / k;
+  const v = {
+    avgCheck: rd(c.avgCheck),
+    serviceFeeRub: rd(c.serviceFeeRub),
+    commissionRub: rd(c.commissionRub),
+    subscriptionRub: rd(c.subscriptionRub),
+    deliveryFeeRub: rd(c.deliveryFeeRub),
+    adRub: rd(c.adRub),
+    marketingRub: rd(c.marketingRub),
+    promoRub: rd(c.promoRub),
+    refundRub: rd(c.refundRub),
+    penaltyRub: rd(c.penaltyRub),
+    foodCostRub: rd(c.foodCostRub),
+    packagingRub: rd(c.packagingRub),
+    suppliesRub: rd(c.suppliesRub),
+    writeOffRub: rd(c.writeOffRub),
+    royaltyRub: rd(c.royaltyRub),
+  };
+  const income = rd(v.avgCheck + v.serviceFeeRub);
+  const payout = rd(
+    income - v.commissionRub - v.subscriptionRub - v.deliveryFeeRub - v.adRub -
+      v.marketingRub - v.promoRub - v.refundRub - v.penaltyRub,
+  );
+  const profit = rd(
+    payout - v.foodCostRub - v.packagingRub - v.suppliesRub - v.writeOffRub - v.royaltyRub,
+  );
+  return { ...v, income, payout, profit, digits, fmt: (x: number) => money(x, digits) };
+};
 
 const clamp = (v: number, min = 0) => (Number.isFinite(v) && v > min ? v : min);
 
@@ -760,7 +899,11 @@ export const calculate = (input: CalcInput): CalcResult => {
   // (5% или 7% без вычетов, ставка уже внутри цены). Это не доход ресторана:
   // вычитаем его из прибыли и не включаем в базу УСН.
   // На ОСНО НДС 22% считается с вычетами и в этот расчёт не входит.
-  const vat = getVatTier(revenuePerYear);
+  // Порог считается по всему доходу ИП или компании за год, а не только по
+  // доставке: добавляем доход, который человек указал отдельно.
+  const vatBasePerYear = revenuePerYear + clamp(input.otherRevenuePerYear);
+  const limits = vatLimits(input.periodYear);
+  const vat = getVatTier(vatBasePerYear, input.periodYear, input.cateringVatExempt);
   const usnMode = input.taxMode === "usn6" || input.taxMode === "usn15";
   const vatRatePerMonth = usnMode ? vat.rate : 0;
   const vatPerMonth =
@@ -802,6 +945,10 @@ export const calculate = (input: CalcInput): CalcResult => {
     taxNote = "Налог на прибыль с разницы между доходами и расходами. НДС считается отдельно.";
   }
 
+  if (usnMode && vat.usnLost) {
+    taxNote = `Внимание: доход за год выше предела УСН, режим будет утрачен. Налог ниже посчитан как на УСН и для такого дохода неприменим — расчёт нужен на общем режиме. ${taxNote}`;
+  }
+
   const netProfitPerMonth = profitBeforeTax - taxAmount;
   const netMarginPercent = revenuePerMonth > 0 ? (netProfitPerMonth / revenuePerMonth) * 100 : 0;
 
@@ -810,13 +957,19 @@ export const calculate = (input: CalcInput): CalcResult => {
       ? Math.ceil((operatingTotal + depreciationCost) / days / profitPerOrder)
       : 0;
 
-  const vatAmountPerYear = vat.rate > 0 ? (revenuePerYear * vat.rate) / (100 + vat.rate) : 0;
+  // НДС за год — со всего дохода, который участвует в пороге.
+  const vatAmountPerYear = vat.rate > 0 ? (vatBasePerYear * vat.rate) / (100 + vat.rate) : 0;
 
-  const remaining = VAT_FREE_LIMIT - revenuePerYear;
-  const ordersToVatLimit = remaining > 0 && avgCheck > 0 ? Math.floor(remaining / avgCheck) : null;
+  const remaining = limits.free - vatBasePerYear;
+  const ordersToVatLimit =
+    Number.isFinite(remaining) && remaining > 0 && avgCheck > 0
+      ? Math.floor(remaining / avgCheck)
+      : null;
+  // Через сколько дней с начала года доход дойдёт до лимита (весь доход, равномерно по году).
+  const vatBasePerDay = vatBasePerYear / daysInYear(input.periodYear);
   const daysToVatLimit =
-    revenuePerDay > 0 && revenuePerYear > VAT_FREE_LIMIT
-      ? Math.floor(VAT_FREE_LIMIT / revenuePerDay)
+    vatBasePerDay > 0 && vatBasePerYear > limits.free
+      ? Math.floor(limits.free / vatBasePerDay)
       : null;
 
   return {
@@ -829,6 +982,8 @@ export const calculate = (input: CalcInput): CalcResult => {
     revenuePerDay,
     revenuePerMonth,
     revenuePerYear,
+    vatBasePerYear,
+    vatFreeLimit: limits.free,
     payoutPerMonth,
     grossProfitPerMonth,
     profitPerOrder,

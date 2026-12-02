@@ -1,5 +1,5 @@
 import Icon from "@/components/ui/icon";
-import { money, percent, type ChannelResult } from "@/lib/calc";
+import { money, orderView, percent, type ChannelResult } from "@/lib/calc";
 
 export const Row = ({
   label,
@@ -88,53 +88,56 @@ export const RevenueBadge = ({ value }: { value: number }) => (
   </div>
 );
 
-export const ChannelBlock = ({ c, title }: { c: ChannelResult; title: string }) => (
+export const ChannelBlock = ({ c, title }: { c: ChannelResult; title: string }) => {
+  const o = orderView(c);
+  return (
   <>
-    <Row label="Средний чек · average check" value={`${money(c.avgCheck)} ₽`} muted />
+    <Row label="Средний чек · average check" value={`${o.fmt(o.avgCheck)} ₽`} muted />
     <Row label="Заказов в день · orders" value={`${money(c.orders)} шт`} muted />
     <Row label="Выручка в месяц · revenue" value={`${money(c.revenuePerMonth)} ₽`} />
     {c.serviceFeeRub > 0 && (
-      <Row label="Сервисный сбор · service fee" value={`+${money(c.serviceFeeRub)} ₽`} muted />
+      <Row label="Сервисный сбор · service fee" value={`+${o.fmt(o.serviceFeeRub)} ₽`} muted />
     )}
-    {c.serviceFeeRub > 0 && <Row label="Доход с заказа" value={`${money(c.income)} ₽`} />}
+    {c.serviceFeeRub > 0 && <Row label="Доход с заказа" value={`${o.fmt(o.income)} ₽`} />}
     {c.commissionRub > 0 && (
-      <Row label="Комиссия · commission" value={`−${money(c.commissionRub)} ₽`} muted />
+      <Row label="Комиссия · commission" value={`−${o.fmt(o.commissionRub)} ₽`} muted />
     )}
     {c.subscriptionRub > 0 && (
-      <Row label="Подписка · subscription" value={`−${money(c.subscriptionRub)} ₽`} muted />
+      <Row label="Подписка · subscription" value={`−${o.fmt(o.subscriptionRub)} ₽`} muted />
     )}
     {c.deliveryFeeRub > 0 && (
-      <Row label="Вызов Яндекс Доставки" value={`−${money(c.deliveryFeeRub)} ₽`} muted />
+      <Row label="Вызов Яндекс Доставки" value={`−${o.fmt(o.deliveryFeeRub)} ₽`} muted />
     )}
-    {c.adRub > 0 && <Row label="Продвижение · ad spend" value={`−${money(c.adRub)} ₽`} muted />}
+    {c.adRub > 0 && <Row label="Продвижение · ad spend" value={`−${o.fmt(o.adRub)} ₽`} muted />}
     {c.marketingRub > 0 && (
-      <Row label="Маркетинг Ultima" value={`−${money(c.marketingRub)} ₽`} muted />
+      <Row label="Маркетинг Ultima" value={`−${o.fmt(o.marketingRub)} ₽`} muted />
     )}
     {c.promoRub > 0 && (
-      <Row label="Скидки и акции · promo" value={`−${money(c.promoRub)} ₽`} muted />
+      <Row label="Скидки и акции · promo" value={`−${o.fmt(o.promoRub)} ₽`} muted />
     )}
-    {c.refundRub > 0 && <Row label="Возвраты · refunds" value={`−${money(c.refundRub)} ₽`} muted />}
+    {c.refundRub > 0 && <Row label="Возвраты · refunds" value={`−${o.fmt(o.refundRub)} ₽`} muted />}
     {c.penaltyRub > 0 && (
-      <Row label="Штрафы · penalties" value={`−${money(c.penaltyRub)} ₽`} muted />
+      <Row label="Штрафы · penalties" value={`−${o.fmt(o.penaltyRub)} ₽`} muted />
     )}
-    <Row label="Придёт на счёт · payout" value={`${money(c.payoutPerOrder)} ₽`} accent strong />
+    <Row label="Придёт на счёт · payout" value={`${o.fmt(o.payout)} ₽`} accent strong />
     <Row label="Доля от дохода" value={percent(c.payoutPercent)} />
-    <Row label="Себестоимость · food cost" value={`−${money(c.foodCostRub)} ₽`} muted />
-    <Row label="Упаковка · packaging" value={`−${money(c.packagingRub)} ₽`} muted />
+    <Row label="Себестоимость · food cost" value={`−${o.fmt(o.foodCostRub)} ₽`} muted />
+    <Row label="Упаковка · packaging" value={`−${o.fmt(o.packagingRub)} ₽`} muted />
     {c.suppliesRub > 0 && (
-      <Row label="Расходники · supplies" value={`−${money(c.suppliesRub)} ₽`} muted />
+      <Row label="Расходники · supplies" value={`−${o.fmt(o.suppliesRub)} ₽`} muted />
     )}
     {c.writeOffRub > 0 && (
-      <Row label="Списания · write-offs" value={`−${money(c.writeOffRub)} ₽`} muted />
+      <Row label="Списания · write-offs" value={`−${o.fmt(o.writeOffRub)} ₽`} muted />
     )}
-    {c.royaltyRub > 0 && <Row label="Роялти · royalty" value={`−${money(c.royaltyRub)} ₽`} muted />}
+    {c.royaltyRub > 0 && <Row label="Роялти · royalty" value={`−${o.fmt(o.royaltyRub)} ₽`} muted />}
     <Row
       label={`Остаётся с заказа — ${title}`}
-      value={`${money(c.profitPerOrder)} ₽`}
+      value={`${o.fmt(o.profit)} ₽`}
       accent
       strong
     />
     <Row label="Маржинальность · margin" value={percent(c.marginPercent)} />
     <Row label="Валовая прибыль · gross profit" value={`${money(c.profitPerMonth)} ₽`} />
   </>
-);
+  );
+};

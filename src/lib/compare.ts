@@ -7,6 +7,10 @@ export type CompareInput = {
   ordersPerDay: number;
   foodCost: number;
   packaging: number;
+  /** Прочие удержания сервиса, одинаковые во всех моделях: Подписка, возвраты, штрафы. */
+  otherShare: number;
+  /** Расходники на заказ. */
+  supplies: number;
 
   serviceCommission: number;
   serviceAdShare: number;
@@ -42,6 +46,9 @@ export const DEFAULT_COMPARE: CompareInput = {
   ordersPerDay: 25,
   foodCost: 30,
   packaging: 60,
+  // Как в основном расчёте: Подписка 2% + возвраты 1% + штрафы 0,2%.
+  otherShare: 3.2,
+  supplies: 20,
 
   serviceCommission: COMMISSION_SERVICE,
   serviceAdShare: 15,
@@ -79,6 +86,8 @@ export type ModelResult = {
   commissionRub: number;
   adRub: number;
   deliveryFeeRub: number;
+  otherRub: number;
+  suppliesRub: number;
   withheldPerOrder: number;
   payoutPerOrder: number;
   foodCostRub: number;
@@ -131,6 +140,11 @@ export const calculateCompare = (i: CompareInput): CompareResult => {
   const pct = (share: number) => (avgCheck * clamp(share)) / 100;
   const foodCostRub = pct(i.foodCost);
   const packagingRub = clamp(i.packaging);
+  // Подписка, возвраты, штрафы и расходники одинаковы во всех моделях и на
+  // разницу между ними не влияют. Но без них прибыль здесь была выше, чем в
+  // основном расчёте на тех же цифрах (133 920 против 88 660 ₽ по умолчанию).
+  const otherRub = pct(i.otherShare);
+  const suppliesRub = clamp(i.supplies);
 
   const build = (
     key: ModelResult["key"],
@@ -145,9 +159,9 @@ export const calculateCompare = (i: CompareInput): CompareResult => {
   ): ModelResult => {
     const commissionRub = pct(commissionShare);
     const adRub = pct(adShare);
-    const withheldPerOrder = commissionRub + adRub + deliveryFeeRubValue;
+    const withheldPerOrder = commissionRub + adRub + deliveryFeeRubValue + otherRub;
     const payoutPerOrder = avgCheck - withheldPerOrder;
-    const grossPerOrder = payoutPerOrder - foodCostRub - packagingRub;
+    const grossPerOrder = payoutPerOrder - foodCostRub - packagingRub - suppliesRub;
     const grossPerMonth = grossPerOrder * ordersPerMonth;
     const deliveryCostPerMonth = staffCost + yandexCost;
     const profitPerMonth = grossPerMonth - deliveryCostPerMonth + paidDeliveryIncome;
@@ -159,6 +173,8 @@ export const calculateCompare = (i: CompareInput): CompareResult => {
       commissionRub,
       adRub,
       deliveryFeeRub: deliveryFeeRubValue,
+      otherRub,
+      suppliesRub,
       withheldPerOrder,
       payoutPerOrder,
       foodCostRub,

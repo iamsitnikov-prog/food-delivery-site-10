@@ -447,6 +447,24 @@ const CalcForm = ({
         </Section>
       )}
 
+      {(isVat || isFull) && r.anyChannel && (
+        <Section title="НДС на УСН" icon="Receipt">
+          <CalcField
+            label="Остальной доход за год"
+            suffix="₽/год"
+            value={input.otherRevenuePerYear}
+            onChange={set("otherRevenuePerYear")}
+            hint="Лимит по НДС считается по всему доходу ИП или компании за год, а не только по доставке. Укажите здесь выручку зала, самовывоза, других точек и площадок, которой нет в расчёте выше."
+          />
+          <CalcCheck
+            label="Применяем освобождение общепита от НДС"
+            hint="Услуги общепита, включая доставку, освобождены от НДС (пп. 38 п. 3 ст. 149 НК РФ), если доход за прошлый год до 3 млрд ₽, не меньше 70% дохода даёт общепит и средняя зарплата не ниже отраслевой по региону. Снимите отметку, если условия не выполняются."
+            checked={input.cateringVatExempt}
+            onChange={flag("cateringVatExempt")}
+          />
+        </Section>
+      )}
+
       {isFull && r.anyChannel && (
         <Section title="Общие расходы на доставку" icon="Building2">
           <p className="text-[max(12px,0.86em)] leading-snug text-cream-muted">

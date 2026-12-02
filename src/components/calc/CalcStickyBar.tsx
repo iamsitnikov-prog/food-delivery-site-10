@@ -7,9 +7,10 @@ type Props = { r: CalcResult; mode: CalcMode };
 const mainMetric = (r: CalcResult, mode: CalcMode) => {
   if (mode === "vat")
     return {
-      label: "Выручка за год",
-      value: `${money(r.revenuePerYear)} ₽`,
-      good: r.revenuePerYear <= 20_000_000,
+      label: r.vatBasePerYear > r.revenuePerYear ? "Доход за год" : "Выручка за год",
+      value: `${money(r.vatBasePerYear)} ₽`,
+      // Зелёным — пока НДС платить не нужно: доход в лимите или действует льгота общепита.
+      good: r.vat.rate === 0 && !r.vat.usnLost,
     };
 
   if (mode === "drr")

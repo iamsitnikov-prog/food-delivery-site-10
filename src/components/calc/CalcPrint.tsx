@@ -1,5 +1,6 @@
 import {
   money,
+  orderView,
   percent,
   TAX_MODES,
   type CalcInput,
@@ -85,38 +86,41 @@ const Block = ({ head, children }: { head: string; children: React.ReactNode }) 
   </div>
 );
 
-const ChannelLines = ({ c }: { c: ChannelResult }) => (
+const ChannelLines = ({ c }: { c: ChannelResult }) => {
+  const o = orderView(c);
+  return (
   <>
-    <Line label="Средний чек · average check" value={`${money(c.avgCheck)} ₽`} />
+    <Line label="Средний чек · average check" value={`${o.fmt(o.avgCheck)} ₽`} />
     <Line label="Заказов в день · orders" value={`${money(c.orders)} шт`} />
     <Line label="Выручка в месяц · revenue" value={`${money(c.revenuePerMonth)} ₽`} bold />
     {c.serviceFeeRub > 0 && (
-      <Line label="Сервисный сбор · service fee" value={`+${money(c.serviceFeeRub)} ₽`} />
+      <Line label="Сервисный сбор · service fee" value={`+${o.fmt(o.serviceFeeRub)} ₽`} />
     )}
-    {c.serviceFeeRub > 0 && <Line label="Доход с заказа" value={`${money(c.income)} ₽`} bold />}
-    {c.commissionRub > 0 && <Line label="Комиссия · commission" value={`−${money(c.commissionRub)} ₽`} />}
+    {c.serviceFeeRub > 0 && <Line label="Доход с заказа" value={`${o.fmt(o.income)} ₽`} bold />}
+    {c.commissionRub > 0 && <Line label="Комиссия · commission" value={`−${o.fmt(o.commissionRub)} ₽`} />}
     {c.subscriptionRub > 0 && (
-      <Line label="Подписка · subscription" value={`−${money(c.subscriptionRub)} ₽`} />
+      <Line label="Подписка · subscription" value={`−${o.fmt(o.subscriptionRub)} ₽`} />
     )}
     {c.deliveryFeeRub > 0 && (
-      <Line label="Вызов Яндекс Доставки" value={`−${money(c.deliveryFeeRub)} ₽`} />
+      <Line label="Вызов Яндекс Доставки" value={`−${o.fmt(o.deliveryFeeRub)} ₽`} />
     )}
-    {c.adRub > 0 && <Line label="Продвижение · ad spend" value={`−${money(c.adRub)} ₽`} />}
-    {c.marketingRub > 0 && <Line label="Маркетинг Ultima" value={`−${money(c.marketingRub)} ₽`} />}
-    {c.promoRub > 0 && <Line label="Скидки · promo" value={`−${money(c.promoRub)} ₽`} />}
-    {c.refundRub > 0 && <Line label="Возвраты · refunds" value={`−${money(c.refundRub)} ₽`} />}
-    {c.penaltyRub > 0 && <Line label="Штрафы · penalties" value={`−${money(c.penaltyRub)} ₽`} />}
-    <Line label="Придёт на счёт · payout" value={`${money(c.payoutPerOrder)} ₽`} bold top />
-    <Line label="Себестоимость · food cost" value={`−${money(c.foodCostRub)} ₽`} />
-    <Line label="Упаковка · packaging" value={`−${money(c.packagingRub)} ₽`} />
-    {c.suppliesRub > 0 && <Line label="Расходники · supplies" value={`−${money(c.suppliesRub)} ₽`} />}
-    {c.writeOffRub > 0 && <Line label="Списания · write-offs" value={`−${money(c.writeOffRub)} ₽`} />}
-    {c.royaltyRub > 0 && <Line label="Роялти · royalty" value={`−${money(c.royaltyRub)} ₽`} />}
-    <Line label="Остаётся с заказа · profit" value={`${money(c.profitPerOrder)} ₽`} accent top />
+    {c.adRub > 0 && <Line label="Продвижение · ad spend" value={`−${o.fmt(o.adRub)} ₽`} />}
+    {c.marketingRub > 0 && <Line label="Маркетинг Ultima" value={`−${o.fmt(o.marketingRub)} ₽`} />}
+    {c.promoRub > 0 && <Line label="Скидки · promo" value={`−${o.fmt(o.promoRub)} ₽`} />}
+    {c.refundRub > 0 && <Line label="Возвраты · refunds" value={`−${o.fmt(o.refundRub)} ₽`} />}
+    {c.penaltyRub > 0 && <Line label="Штрафы · penalties" value={`−${o.fmt(o.penaltyRub)} ₽`} />}
+    <Line label="Придёт на счёт · payout" value={`${o.fmt(o.payout)} ₽`} bold top />
+    <Line label="Себестоимость · food cost" value={`−${o.fmt(o.foodCostRub)} ₽`} />
+    <Line label="Упаковка · packaging" value={`−${o.fmt(o.packagingRub)} ₽`} />
+    {c.suppliesRub > 0 && <Line label="Расходники · supplies" value={`−${o.fmt(o.suppliesRub)} ₽`} />}
+    {c.writeOffRub > 0 && <Line label="Списания · write-offs" value={`−${o.fmt(o.writeOffRub)} ₽`} />}
+    {c.royaltyRub > 0 && <Line label="Роялти · royalty" value={`−${o.fmt(o.royaltyRub)} ₽`} />}
+    <Line label="Остаётся с заказа · profit" value={`${o.fmt(o.profit)} ₽`} accent top />
     <Line label="Маржинальность · margin" value={percent(c.marginPercent)} />
     <Line label="Валовая прибыль · gross profit" value={`${money(c.profitPerMonth)} ₽`} bold />
   </>
-);
+  );
+};
 
 const CalcPrint = ({ input, r, title, full = true }: Props) => {
   const today = new Date().toLocaleDateString("ru-RU", {
@@ -259,6 +263,12 @@ const CalcPrint = ({ input, r, title, full = true }: Props) => {
       {full && (
         <Block head="НДС при работе на УСН">
           <Line label="Выручка за год · annual revenue" value={`${money(r.revenuePerYear)} ₽`} />
+          {input.otherRevenuePerYear > 0 && (
+            <Line label="Остальной доход за год" value={`${money(input.otherRevenuePerYear)} ₽`} />
+          )}
+          {input.otherRevenuePerYear > 0 && (
+            <Line label="Весь доход за год" value={`${money(r.vatBasePerYear)} ₽`} />
+          )}
           <Line label="Ставка НДС" value={r.vat.label} bold />
           {r.vat.rate > 0 && <Line label="НДС за год" value={`${money(r.vatAmountPerYear)} ₽`} />}
         </Block>
