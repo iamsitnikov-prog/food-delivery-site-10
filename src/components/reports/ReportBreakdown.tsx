@@ -39,7 +39,7 @@ const ReportBreakdown = ({
   <>
     <div className="mt-8 grid gap-3 md:gap-4 md:grid-cols-2 lg:grid-cols-3">
       <div className="rounded-2xl bg-cream/[0.06] p-4 md:p-5">
-        <span className="text-[max(12px,0.85em)] text-cream-muted">Валовый оборот</span>
+        <span className="text-[max(12px,0.85em)] text-cream-muted">Валовой оборот</span>
         <p className="mt-1.5 font-display text-[1.7em] font-semibold leading-none">
           {rub(report.gross)} ₽
         </p>
