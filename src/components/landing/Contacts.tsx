@@ -7,7 +7,7 @@ import { NAV, USEFUL_LINKS } from "./Header";
 
 const CONTACTS = [
   { icon: "Phone", label: "телефон", value: "+7 925 006-86-48", href: "tel:+79250068648" },
-  { icon: "Send", label: "телеграм", value: "@Kovalchuk_dostavka", href: "https://t.me/Kovalchuk_dostavka" },
+  { icon: "Send", label: "телеграм", value: "@lk728", href: "https://t.me/lk728" },
 ];
 
 const MESSENGERS = [

@@ -69,7 +69,7 @@ const PaymentResult = () => {
   } else if (failed) {
     icon = "CircleHelp";
     title = "заказ не найден";
-    text = "Проверьте ссылку или напишите нам, поможем разобраться: +7 925 006-86-48, Telegram @Kovalchuk_dostavka.";
+    text = "Проверьте ссылку или напишите нам, поможем разобраться: +7 925 006-86-48, Telegram @lk728.";
   }
 
   return (
@@ -96,7 +96,7 @@ const PaymentResult = () => {
                 попробовать ещё раз
               </Link>
             )}
-            <a href="https://t.me/Kovalchuk_dostavka" className="rounded-xl border border-cream/30 px-6 py-4 font-medium">
+            <a href="https://t.me/lk728" className="rounded-xl border border-cream/30 px-6 py-4 font-medium">
               написать в Telegram
             </a>
           </div>

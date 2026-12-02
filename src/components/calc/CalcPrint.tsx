@@ -321,7 +321,7 @@ const CalcPrint = ({ input, r, title, full = true }: Props) => {
           <span style={{ color: BRAND, fontWeight: 700 }}>Бесплатный разбор вашего проекта</span>
           <br />
           <span style={{ fontSize: 10.5 }}>
-            +7 925 006-86-48 · Telegram @Kovalchuk_dostavka · agregatory.pro
+            +7 925 006-86-48 · Telegram @lk728 · agregatory.pro
           </span>
         </div>
 

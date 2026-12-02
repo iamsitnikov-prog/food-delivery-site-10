@@ -3,7 +3,7 @@ import Icon from "@/components/ui/icon";
 import { reachGoal } from "@/lib/metrika";
 
 const API = "/api/reactions.php";
-const TELEGRAM = "https://t.me/Kovalchuk_dostavka";
+const TELEGRAM = "https://t.me/lk728";
 const WHATSAPP = "https://wa.me/79250068648";
 
 const PostFeedback = ({ slug, title }: { slug: string; title: string }) => {

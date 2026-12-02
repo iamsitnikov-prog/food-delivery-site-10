@@ -10,7 +10,7 @@ export { NAV, USEFUL_LINKS } from "./nav-links";
 const MOBILE_NAV = NAV;
 
 const MESSENGERS = [
-  { icon: "Send", label: "telegram", href: "https://t.me/Kovalchuk_dostavka" },
+  { icon: "Send", label: "telegram", href: "https://t.me/lk728" },
   { icon: "MessageCircle", label: "whatsapp", href: "https://wa.me/79250068648" },
   { icon: "MessagesSquare", label: "max", href: "https://max.ru/u/79250068648" },
 ];

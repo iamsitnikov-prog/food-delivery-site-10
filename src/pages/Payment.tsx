@@ -196,7 +196,7 @@ const Payment = () => {
                   <Link to="/#lead" className="rounded-xl bg-brand px-6 py-4 font-medium text-foreground">
                     оставить заявку
                   </Link>
-                  <a href="https://t.me/Kovalchuk_dostavka" className="rounded-xl border border-cream/30 px-6 py-4 font-medium">
+                  <a href="https://t.me/lk728" className="rounded-xl border border-cream/30 px-6 py-4 font-medium">
                     написать в Telegram
                   </a>
                 </div>

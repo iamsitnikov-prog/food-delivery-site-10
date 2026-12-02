@@ -1516,7 +1516,7 @@ ${PEOPLE.map(
 ${HOME_FAQ.map((f) => `<h3>${esc(clean(f.q))}</h3><p>${esc(clean(f.a))}</p>`).join("\n")}
 
 <h2 id="contacts">Контакты</h2>
-<p>Телефон: <a href="tel:+79250068648">+7 925 006-86-48</a> · Телеграм: <a href="https://t.me/Kovalchuk_dostavka" rel="noopener">@Kovalchuk_dostavka</a></p>
+<p>Телефон: <a href="tel:+79250068648">+7 925 006-86-48</a> · Телеграм: <a href="https://t.me/lk728" rel="noopener">@lk728</a></p>
 <p>Работаем с ресторанами по всей России, а также в Казахстане, Беларуси, Узбекистане и Армении. Всё онлайн.</p>`,
 });
 
@@ -1630,7 +1630,7 @@ console.log(`Sitemap: ${sitemapRoutes.length} страниц`);
     "",
     `Команда: Юрий Ситников и Лилия Ковальчук, авторы курса «${TEAM_COURSE}». Работаем онлайн с ресторанами по всей России, а также в Казахстане, Беларуси, Узбекистане и Армении. Работаем по договору.`,
     "",
-    "Контакты: телефон +7 925 006-86-48, Telegram https://t.me/Kovalchuk_dostavka, заявка на бесплатный экспресс-анализ: https://agregatory.pro/#free-audit",
+    "Контакты: телефон +7 925 006-86-48, Telegram https://t.me/lk728, заявка на бесплатный экспресс-анализ: https://agregatory.pro/#free-audit",
     "",
     "## Цены",
     ...plans,
