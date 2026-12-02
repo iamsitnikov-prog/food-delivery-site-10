@@ -1,5 +1,6 @@
+import { useEffect, useState } from "react";
 import Icon from "@/components/ui/icon";
-import type { Unit } from "@/lib/calc";
+import { parseAmount, formatAmount, type Unit } from "@/lib/calc";
 
 type Props = {
   label: string;
@@ -9,6 +10,7 @@ type Props = {
   suffix?: string;
   min?: number;
   max?: number;
+  /** Осталось от числового поля, на ввод не влияет. */
   step?: number;
   unit?: Unit;
   onUnitChange?: (u: Unit) => void;
@@ -23,7 +25,6 @@ const CalcField = ({
   suffix,
   min = 0,
   max,
-  step = 1,
   unit,
   onUnitChange,
   note,
@@ -31,6 +32,24 @@ const CalcField = ({
   const id = `f-${label.replace(/\s+/g, "-").toLowerCase()}`;
   const hasUnits = !!unit && !!onUnitChange;
   const shownSuffix = hasUnits ? undefined : suffix;
+  const isPercent = hasUnits ? unit === "percent" : suffix === "%";
+  // Без явной границы — не больше 9 999 999 999: дальше числа перестают помещаться.
+  const upper = isPercent ? Math.min(100, max ?? 100) : (max ?? 9_999_999_999);
+
+  // Пока человек печатает, в поле стоит ровно то, что он набрал (draft):
+  // можно стереть всё, набрать «0,5» или «1 500». Раньше поле было числовым:
+  // его нельзя было очистить (оставался «0», и набор давал «01500»),
+  // «1.500» превращалось в полтора рубля, а запятая в части браузеров
+  // молча выбрасывалась («35,65» → 3565).
+  const [draft, setDraft] = useState<string | null>(null);
+
+  // Значение поменяли снаружи (сброс, смена единицы, ограничение сверху),
+  // пока курсор в поле: показываем то число, по которому идёт расчёт.
+  useEffect(() => {
+    setDraft((d) => (d !== null && parseAmount(d, !isPercent) !== value ? null : d));
+  }, [value, isPercent]);
+
+  const shown = draft ?? formatAmount(value);
 
   return (
     <div>
@@ -48,29 +67,24 @@ const CalcField = ({
       <div className="relative mt-2">
         <input
           id={id}
-          type="number"
+          type="text"
           inputMode="decimal"
-          value={Number.isFinite(value) ? value : ""}
-          min={min}
-          max={unit === "percent" ? 100 : max}
-          step={step}
+          autoComplete="off"
+          maxLength={14}
+          value={shown}
+          onFocus={(e) => e.target.select()}
+          onBlur={() => setDraft(null)}
           onChange={(e) => {
-            const raw = e.target.value === "" ? 0 : Number(e.target.value);
-            if (!Number.isFinite(raw)) {
-              onChange(min);
-              return;
-            }
-            // Раньше отрицательное число оставалось в поле, а в расчёте молча
-            // превращалось в ноль — человек видел минус и неверный результат.
-            // Приводим значение к допустимым границам сразу при вводе.
-            const upper = unit === "percent" ? 100 : max;
-            const bounded = Math.min(
-              upper ?? Number.POSITIVE_INFINITY,
-              Math.max(min, raw),
-            );
+            // Оставляем цифры, запятую, точку и пробелы. Минус и буквы не вводятся:
+            // отрицательных значений в расчёте нет.
+            const text = e.target.value.replace(/[^\d.,\s]/g, "");
+            const raw = parseAmount(text, !isPercent);
+            const bounded = Math.min(upper ?? Number.POSITIVE_INFINITY, Math.max(min, raw));
+            // Если число пришлось ограничить, поле показывает то, что попало в расчёт.
+            setDraft(bounded === raw ? text : formatAmount(bounded));
             onChange(bounded);
           }}
-          className={`h-13 w-full rounded-xl border border-cream/20 bg-cream/[0.06] py-3.5 pl-4 text-[1.05em] font-medium text-cream outline-none transition-colors focus:border-brand [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none ${
+          className={`h-13 w-full rounded-xl border border-cream/20 bg-cream/[0.06] py-3.5 pl-4 text-[1.05em] font-medium text-cream outline-none transition-colors focus:border-brand ${
             hasUnits ? "pr-[92px]" : "pr-12"
           }`}
         />

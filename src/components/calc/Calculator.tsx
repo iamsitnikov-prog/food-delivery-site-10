@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Icon from "@/components/ui/icon";
 import CalcPrint from "./CalcPrint";
 import CalcForm from "./CalcForm";
@@ -24,11 +24,44 @@ import type { CalcMode } from "@/data/calculators";
 
 export type { CalcMode };
 
+// К какому полю относится переключатель единицы и от какой суммы считается процент.
+type UnitBase = "agg" | "self" | "selfIncome" | "shared";
+const UNIT_FIELDS: Partial<Record<keyof CalcInput, { value: keyof CalcInput; base: UnitBase }>> = {
+  commissionUnit: { value: "commission", base: "agg" },
+  subscriptionUnit: { value: "subscriptionShare", base: "agg" },
+  aggAdUnit: { value: "aggAdShare", base: "agg" },
+  aggPromoUnit: { value: "aggPromoShare", base: "agg" },
+  refundUnit: { value: "refundShare", base: "agg" },
+  penaltyUnit: { value: "penaltyShare", base: "agg" },
+  selfCommissionUnit: { value: "selfCommission", base: "self" },
+  serviceFeeUnit: { value: "serviceFee", base: "self" },
+  selfAdUnit: { value: "selfAdShare", base: "self" },
+  selfPromoUnit: { value: "selfPromoShare", base: "self" },
+  royaltyUnit: { value: "royaltyShare", base: "selfIncome" },
+  foodCostUnit: { value: "foodCost", base: "shared" },
+  writeOffUnit: { value: "writeOffShare", base: "shared" },
+};
+
+const unitBase = (p: CalcInput, base: UnitBase): number => {
+  if (base === "agg") return p.aggAvgCheck;
+  if (base === "self") return p.selfAvgCheck;
+  const r = calculate(p);
+  if (base === "selfIncome") return r.self.enabled ? r.self.income : p.selfAvgCheck;
+  // Фудкост и списания общие для обоих каналов: берём средний чек по включённым каналам.
+  const orders = r.agg.orders + r.self.orders;
+  if (orders > 0) return (r.agg.avgCheck * r.agg.orders + r.self.avgCheck * r.self.orders) / orders;
+  return p.aggEnabled ? p.aggAvgCheck : p.selfAvgCheck;
+};
+
 const Calculator = ({ mode = "all", hideCta = false }: { mode?: CalcMode; hideCta?: boolean }) => {
   const [input, setInput] = useState<CalcInput>(DEFAULTS);
   const r = useMemo(() => calculate(input), [input]);
 
+  // Поля, которые человек правил сам. От этого зависит поведение переключателя «% / ₽».
+  const touched = useRef(new Set<keyof CalcInput>());
+
   const set = (key: keyof CalcInput) => (v: number) => {
+    touched.current.add(key);
     setInput((p) => ({ ...p, [key]: v }));
     reachGoal("calc_use", { mode, field: key });
   };
@@ -38,11 +71,31 @@ const Calculator = ({ mode = "all", hideCta = false }: { mode?: CalcMode; hideCt
     reachGoal("calc_use", { mode, field: key });
   };
 
+  // Переключатель «% / ₽».
+  //
+  // Если человек ввёл число сам — меняем только единицу: он набрал «200»
+  // и уточняет, что это рубли. Число не трогаем.
+  // Если в поле стоит нетронутое значение по умолчанию — пересчитываем его,
+  // чтобы 35,6% не превращались в 35,6 ₽ (и обратно), а расчёт не менялся.
   const setUnit = (key: keyof CalcInput) => (u: Unit) => {
-    setInput((p) => ({ ...p, [key]: u }));
+    setInput((p) => {
+      if (p[key] === u) return p;
+      const link = UNIT_FIELDS[key];
+      if (!link || touched.current.has(link.value)) return { ...p, [key]: u };
+      const base = unitBase(p, link.base);
+      const current = p[link.value] as number;
+      if (!(base > 0) || !Number.isFinite(current)) return { ...p, [key]: u };
+      const converted =
+        u === "rub"
+          ? Math.round(base * current) / 100
+          : Math.round((current / base) * 1e6) / 1e4;
+      return { ...p, [key]: u, [link.value]: converted };
+    });
   };
 
   const setDelivery = (v: DeliveryType) => {
+    // Ставка подставлена заново — поле снова считается нетронутым.
+    touched.current.delete("commission");
     setInput((p) => ({
       ...p,
       deliveryType: v,
@@ -59,6 +112,7 @@ const Calculator = ({ mode = "all", hideCta = false }: { mode?: CalcMode; hideCt
   };
 
   const setSubscriptionPlan = (v: SubscriptionPlan) => {
+    touched.current.delete("subscriptionShare");
     setInput((p) => ({
       ...p,
       subscriptionPlan: v,
@@ -132,7 +186,10 @@ const Calculator = ({ mode = "all", hideCta = false }: { mode?: CalcMode; hideCt
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <button
               type="button"
-              onClick={() => setInput(DEFAULTS)}
+              onClick={() => {
+                touched.current.clear();
+                setInput(DEFAULTS);
+              }}
               className="inline-flex items-center gap-2 text-[max(12px,0.88em)] text-cream-muted transition-colors hover:text-cream"
             >
               <Icon name="RotateCcw" size={15} />

@@ -338,6 +338,21 @@ const CompareInputs = ({ input, r, set, flag, onOwnMode, onYandexKnowOrders }: P
             step={10}
             hint="Затраты на упаковку одного заказа."
           />
+          <CalcField
+            label="Расходники · supplies"
+            suffix="₽"
+            value={input.supplies}
+            onChange={set("supplies")}
+            hint="Перчатки, плёнка, фольга, салфетки на один заказ."
+          />
+          <CalcField
+            label="Прочие удержания сервиса"
+            suffix="%"
+            value={input.otherShare}
+            onChange={set("otherShare")}
+            max={100}
+            hint="Подписка, возвраты и штрафы в процентах от чека. Они одинаковы во всех моделях. По умолчанию 3,2%: Подписка 2%, возвраты 1%, штрафы 0,2% — как в калькуляторе рентабельности."
+          />
         </div>
       </div>
     </div>

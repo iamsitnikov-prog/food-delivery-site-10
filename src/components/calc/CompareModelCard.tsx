@@ -34,6 +34,9 @@ const CompareModelCard = ({
         <CompareRow label="Кнопка Яндекс Доставки" value={`−${money(m.deliveryFeeRub)} ₽`} muted />
       )}
       <CompareRow label="Продвижение · ad spend" value={`−${money(m.adRub)} ₽`} muted />
+      {m.otherRub > 0 && (
+        <CompareRow label="Подписка, возвраты, штрафы" value={`−${money(m.otherRub)} ₽`} muted />
+      )}
       {!compact && (
         <>
           <CompareRow label="Придёт на счёт · payout" value={`${money(m.payoutPerOrder)} ₽`} />
@@ -43,6 +46,9 @@ const CompareModelCard = ({
             muted
           />
           <CompareRow label="Упаковка · packaging" value={`−${money(m.packagingRub)} ₽`} muted />
+          {m.suppliesRub > 0 && (
+            <CompareRow label="Расходники · supplies" value={`−${money(m.suppliesRub)} ₽`} muted />
+          )}
         </>
       )}
       <CompareRow label="Валовая с заказа" value={`${money(m.grossPerOrder)} ₽`} strong />
