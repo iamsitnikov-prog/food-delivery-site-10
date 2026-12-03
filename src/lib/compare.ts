@@ -1,4 +1,4 @@
-import { money, percent, daysInMonth, daysInYear, COMMISSION_SERVICE, COMMISSION_OWN } from "./calc";
+import { money, percent, daysInMonth, daysInYear, COMMISSION_SERVICE, COMMISSION_OWN, YANDEX_DELIVERY_FEE } from "./calc";
 
 export type OwnMode = "staff" | "yandex";
 
@@ -127,7 +127,7 @@ export type CompareResult = {
 
 const clamp = (v: number, min = 0) => (Number.isFinite(v) && v > min ? v : min);
 
-export const YANDEX_BUTTON_FEE = 2;
+export const YANDEX_BUTTON_FEE = YANDEX_DELIVERY_FEE;
 
 export const calculateCompare = (i: CompareInput): CompareResult => {
   const avgCheck = clamp(i.avgCheck);
