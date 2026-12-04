@@ -17,6 +17,8 @@ export type CalcInput = {
   subscriptionUnit: Unit;
   restaurantCount: number;
   useYandexDelivery: boolean;
+  /** Доля заказов, которые повезли курьеры Яндекс Доставки по кнопке, %. */
+  yandexDeliveryShare: number;
   marketingShare: number;
   aggAdShare: number;
   aggAdUnit: Unit;
@@ -90,14 +92,19 @@ export const daysInYear = (year: number) =>
 
 // Яндекс указывает комиссию без НДС: 29,17% при доставке курьерами сервиса
 // и 16,67% при своей доставке. Сверху начисляется НДС 22%, и ресторан без НДС
-// платит его из своих денег: 29,17% × 1,22 = 35,6%, 16,67% × 1,22 = 20,3%.
+// платит его из своих денег: 29,17% × 1,22 = 35,59%, 16,67% × 1,22 = 20,34%.
 export const COMMISSION_SERVICE_NET = 29.17;
 export const COMMISSION_OWN_NET = 16.67;
-export const COMMISSION_SERVICE = 35.6;
-export const COMMISSION_OWN = 20.3;
+export const COMMISSION_SERVICE = 35.59;
+export const COMMISSION_OWN = 20.34;
 // Услуги курьеров-партнёров Яндекс Доставки: по справке 1,67% + НДС от суммы заказа (снимок 03.12.2026).
 export const YANDEX_DELIVERY_FEE_NET = 1.67;
 export const YANDEX_DELIVERY_FEE = 2.04;
+// Доля заказов своей доставки, которые повезли курьеры Яндекс Доставки по кнопке: сбор берётся только с них.
+export const YANDEX_DELIVERY_SHARE_DEFAULT = 30;
+// Маркетинговые услуги Ultima: 1,67% + НДС или 4,17% + НДС, с НДС 22% это 2,04% и 5,09%.
+export const ULTIMA_RATE_LOW = 2.04;
+export const ULTIMA_RATE_HIGH = 5.09;
 export const INSURANCE_RATE_DEFAULT = 30;
 
 export const TAX_MODES: { value: TaxMode; label: string; hint: string }[] = [
@@ -135,7 +142,7 @@ export const PLATFORMS: { value: Platform; label: string; hint: string }[] = [
   {
     value: "ultima",
     label: "Ultima.Еда",
-    hint: "Отдельная витрина для ресторанов премиального сегмента. Дополнительно оплачиваются маркетинговые услуги сервиса — 2% или 5% от заказа на выбор ресторана.",
+    hint: "Отдельная витрина для ресторанов премиального сегмента. Дополнительно оплачиваются маркетинговые услуги сервиса — 1,67% + НДС или 4,17% + НДС от заказа на выбор ресторана. С НДС 22% это 2,04% и 5,09%.",
   },
 ];
 
@@ -217,6 +224,7 @@ export const DEFAULTS: CalcInput = {
   subscriptionUnit: "percent",
   restaurantCount: 1,
   useYandexDelivery: false,
+  yandexDeliveryShare: YANDEX_DELIVERY_SHARE_DEFAULT,
   marketingShare: 0,
   aggAdShare: 15,
   aggAdUnit: "percent",
@@ -231,11 +239,11 @@ export const DEFAULTS: CalcInput = {
 
   selfEnabled: false,
   selfOrdersPerDay: 10,
-  selfAvgCheck: 1400,
+  selfAvgCheck: 1500,
   selfCommission: 0,
   selfCommissionUnit: "percent",
-  serviceFeeEnabled: false,
-  serviceFee: 0,
+  serviceFeeEnabled: true,
+  serviceFee: 49,
   serviceFeeUnit: "rub",
   selfAdShare: 5,
   selfAdUnit: "percent",
@@ -259,7 +267,7 @@ export const DEFAULTS: CalcInput = {
   managerSalary: 60000,
   courierCount: 2,
   courierSalary: 55000,
-  fuelPerCourier: 8000,
+  fuelPerCourier: 10000,
   packerCount: 1,
   packerSalary: 45000,
   insuranceRate: INSURANCE_RATE_DEFAULT,
@@ -270,7 +278,7 @@ export const DEFAULTS: CalcInput = {
   periodYear: new Date().getFullYear(),
 
   taxMode: "usn6",
-  patentCost: 5000,
+  patentCost: 8000,
   cateringVatExempt: true,
   otherRevenuePerYear: 0,
 };
@@ -775,7 +783,9 @@ export const calculate = (input: CalcInput): CalcResult => {
       subscriptionFixedPerMonth:
         input.subscriptionPlan === "business" ? businessFixedFeePerRestaurant(input.restaurantCount) : 0,
       deliveryFeeShare:
-        input.deliveryType === "own" && input.useYandexDelivery ? YANDEX_DELIVERY_FEE : 0,
+        input.deliveryType === "own" && input.useYandexDelivery
+          ? (YANDEX_DELIVERY_FEE * Math.min(100, Math.max(0, input.yandexDeliveryShare ?? YANDEX_DELIVERY_SHARE_DEFAULT))) / 100
+          : 0,
       adShare: input.aggAdShare,
       adUnit: input.aggAdUnit,
       adReach: input.aggAdBase === "promoted" ? input.aggAdReach : 100,
