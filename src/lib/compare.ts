@@ -1,4 +1,4 @@
-import { money, percent, daysInMonth, daysInYear, COMMISSION_SERVICE, COMMISSION_OWN } from "./calc";
+import { money, percent, daysInMonth, daysInYear, COMMISSION_SERVICE, COMMISSION_OWN, YANDEX_DELIVERY_FEE } from "./calc";
 
 export type OwnMode = "staff" | "yandex";
 
@@ -60,12 +60,12 @@ export const DEFAULT_COMPARE: CompareInput = {
   courierCount: 2,
   courierSalary: 55000,
   fuelEnabled: true,
-  fuelPerCourier: 8000,
+  fuelPerCourier: 10000,
   insuranceRate: 30,
 
   yandexKnowOrders: true,
   yandexOrders: 750,
-  yandexTotal: 150000,
+  yandexTotal: 112500,
   yandexButtonFee: true,
 
   paidDeliveryEnabled: false,
@@ -127,7 +127,7 @@ export type CompareResult = {
 
 const clamp = (v: number, min = 0) => (Number.isFinite(v) && v > min ? v : min);
 
-export const YANDEX_BUTTON_FEE = 2;
+export const YANDEX_BUTTON_FEE = YANDEX_DELIVERY_FEE;
 
 export const calculateCompare = (i: CompareInput): CompareResult => {
   const avgCheck = clamp(i.avgCheck);
@@ -237,7 +237,8 @@ export const calculateCompare = (i: CompareInput): CompareResult => {
   );
 
   const ownShare = Math.min(Math.max(clamp(i.hybridOwnShare), 0), 100);
-  const hybridOwnOrders = Math.round((ordersPerMonth * ownShare) / 100);
+  // Без округления до целого заказа: иначе при дробном числе итог расходится на ползаказа.
+  const hybridOwnOrders = (ordersPerMonth * ownShare) / 100;
   const hybridYandexOrders = ordersPerMonth - hybridOwnOrders;
 
   const hybridStaffCost = clamp(i.hybridCourierCount) * salaryPerCourier;
@@ -246,7 +247,7 @@ export const calculateCompare = (i: CompareInput): CompareResult => {
     i.yandexButtonFee && ordersPerMonth > 0
       ? (pct(YANDEX_BUTTON_FEE) * hybridYandexOrders) / ordersPerMonth
       : 0;
-  const hybridPaidIncome = i.paidDeliveryEnabled
+  const hybridPaidIncome = isStaff && i.paidDeliveryEnabled
     ? (clamp(i.paidDeliveryTotal) * ownShare) / 100
     : 0;
 

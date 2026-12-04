@@ -98,7 +98,7 @@ const CompareInputs = ({ input, r, set, flag, onOwnMode, onYandexKnowOrders }: P
             onChange={set("serviceCommission")}
             max={100}
             step={0.5}
-            hint="Яндекс указывает 29,17% без НДС. С НДС 22% ресторан платит 35,6%."
+            hint="Яндекс указывает 29,17% без НДС. С НДС 22% ресторан платит 35,59%."
           />
           <CalcField
             label="Продвижение · ad spend"
@@ -127,7 +127,7 @@ const CompareInputs = ({ input, r, set, flag, onOwnMode, onYandexKnowOrders }: P
               onChange={set("ownCommission")}
               max={100}
               step={0.5}
-              hint="Яндекс указывает 16,67% без НДС. С НДС 22% ресторан платит 20,3%."
+              hint="Яндекс указывает 16,67% без НДС. С НДС 22% ресторан платит 20,34%."
             />
             <CalcField
               label="Продвижение · ad spend"
@@ -256,8 +256,8 @@ const CompareInputs = ({ input, r, set, flag, onOwnMode, onYandexKnowOrders }: P
               </div>
 
               <CalcCheck
-                label="Вызов курьера кнопкой — +2%"
-                hint="При вызове курьера Яндекс Доставки из приложения удерживают дополнительно 2% от стоимости заказа."
+                label="Вызов курьера кнопкой — +2,04%"
+                hint="При вызове курьера Яндекс Доставки из приложения удерживают дополнительно 1,67% + НДС от стоимости заказа, с НДС 22% это 2,04%."
                 checked={input.yandexButtonFee}
                 onChange={flag("yandexButtonFee")}
               />
@@ -295,7 +295,7 @@ const CompareInputs = ({ input, r, set, flag, onOwnMode, onYandexKnowOrders }: P
                 max={100}
                 step={5}
                 hint="Какую часть заказов закрывают свои курьеры. Остальное уходит Яндекс Доставке."
-                note={`Свои: ${money(r.hybridOwnOrders)} зак. · Яндекс: ${money(r.hybridYandexOrders)} зак. в месяц`}
+                note={`Свои: ${money(Math.round(r.hybridOwnOrders))} зак. · Яндекс: ${money(r.ordersPerMonth - Math.round(r.hybridOwnOrders))} зак. в месяц`}
               />
             </div>
           )}

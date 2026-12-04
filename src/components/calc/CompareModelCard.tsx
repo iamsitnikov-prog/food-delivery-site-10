@@ -70,7 +70,7 @@ const CompareModelCard = ({
         />
       )}
       <CompareRow label="Прибыль за месяц" value={`${money(m.profitPerMonth)} ₽`} accent strong />
-      <CompareRow label="Маржинальность · margin" value={percent(m.marginPercent)} />
+      <CompareRow label="Маржинальность после доставки" value={percent(m.marginPercent)} />
     </div>
   </div>
 );

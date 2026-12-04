@@ -9,6 +9,7 @@ import {
   DEFAULTS,
   COMMISSION_SERVICE,
   COMMISSION_OWN,
+  ULTIMA_RATE_LOW,
   SUBSCRIPTION_RATE,
   type CalcInput,
   type SubscriptionPlan,
@@ -131,7 +132,7 @@ const Calculator = ({ mode = "all", hideCta = false }: { mode?: CalcMode; hideCt
     setInput((p) => ({
       ...p,
       platform: v,
-      marketingShare: v === "ultima" ? (p.marketingShare > 0 ? p.marketingShare : 2) : 0,
+      marketingShare: v === "ultima" ? (p.marketingShare > 0 ? p.marketingShare : ULTIMA_RATE_LOW) : 0,
     }));
     reachGoal("calc_use", { mode, field: "platform" });
   };
