@@ -1,8 +1,14 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import Icon from "@/components/ui/icon";
 import { toast } from "@/hooks/use-toast";
 import useReveal from "@/hooks/use-reveal";
@@ -93,6 +99,18 @@ const LeadForm = ({ defaultCity = "" }: { defaultCity?: string }) => {
   const [sent, setSent] = useState(false);
   const [trap, setTrap] = useState("");
   const [loading, setLoading] = useState(false);
+  // Перед отправкой спрашиваем, что человек пишет агентству, а не в поддержку
+  // Яндекс Еды: такие заявки приходили по ошибке (просьба Юрия 04.12.2026).
+  const [confirm, setConfirm] = useState<"closed" | "ask" | "support">("closed");
+  const askBtn = useRef<HTMLButtonElement>(null);
+  const supportLink = useRef<HTMLAnchorElement>(null);
+  // В окне нет кнопки «отмена», поэтому фокус сами ставим на главную кнопку шага:
+  // иначе с клавиатуры (Enter, Tab) окном не воспользоваться.
+  useEffect(() => {
+    if (confirm === "closed") return;
+    const t = setTimeout(() => (confirm === "ask" ? askBtn : supportLink).current?.focus(), 0);
+    return () => clearTimeout(t);
+  }, [confirm]);
 
   const validate = () => {
     const e: Errors = {};
@@ -104,9 +122,15 @@ const LeadForm = ({ defaultCity = "" }: { defaultCity?: string }) => {
     return Object.keys(e).length === 0;
   };
 
-  const onSubmit = async (ev: React.FormEvent) => {
+  const onSubmit = (ev: React.FormEvent) => {
     ev.preventDefault();
-    if (!validate()) return;
+    if (loading || !validate()) return;
+    setConfirm("ask");
+    reachGoal("lead_confirm_open");
+  };
+
+  const send = async () => {
+    setConfirm("closed");
     setLoading(true);
     try {
       const res = await fetch(LEAD_URL, {
@@ -377,6 +401,74 @@ const LeadForm = ({ defaultCity = "" }: { defaultCity?: string }) => {
           )}
         </div>
       </div>
+
+      <AlertDialog open={confirm !== "closed"} onOpenChange={(o) => !o && setConfirm("closed")}>
+        <AlertDialogContent
+          onOpenAutoFocus={(e) => {
+            e.preventDefault();
+            askBtn.current?.focus();
+          }}
+          className="w-[calc(100%-2rem)] max-w-[460px] gap-0 rounded-[24px] border-cream/15 bg-surface p-6 text-cream md:p-8">
+          {confirm === "support" ? (
+            <>
+              <AlertDialogTitle className="font-display text-[1.5em] font-semibold leading-tight tracking-[-0.02em]">
+                Мы не поддержка Яндекс&nbsp;Еды
+              </AlertDialogTitle>
+              <AlertDialogDescription className="mt-3 text-[1em] leading-snug text-cream-muted">
+                Мы агентство: помогаем ресторанам увеличить продажи на&nbsp;агрегаторах. Вопросы по&nbsp;заказам,
+                выплатам и&nbsp;кабинету решает поддержка Яндекс&nbsp;Еды. Номер для партнёров есть в&nbsp;кабинете Вендор.
+              </AlertDialogDescription>
+              <div className="mt-6 flex flex-col gap-3">
+                <Link
+                  ref={supportLink}
+                  to="/blog/podderzhka-yandex-edy-dlya-restoranov"
+                  onClick={() => setConfirm("closed")}
+                  className="flex h-14 w-full items-center justify-center rounded-xl bg-brand px-4 text-center font-medium text-foreground transition-transform hover:-translate-y-0.5"
+                >
+                  как связаться с поддержкой
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setConfirm("ask")}
+                  className="h-14 w-full rounded-xl border border-cream/30 px-4 font-medium transition-colors hover:bg-cream/10"
+                >
+                  назад к заявке
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <AlertDialogTitle className="font-display text-[1.5em] font-semibold leading-tight tracking-[-0.02em]">
+                Вы оставляете заявку агентству
+              </AlertDialogTitle>
+              <AlertDialogDescription className="mt-3 text-[1em] leading-snug text-cream-muted">
+                Мы agregatory.pro, а&nbsp;не служба поддержки Яндекс&nbsp;Еды. Поможем с&nbsp;продажами, рейтингом
+                и&nbsp;продвижением, но&nbsp;не&nbsp;решаем вопросы по&nbsp;заказам, выплатам и&nbsp;блокировкам в&nbsp;сервисе.
+              </AlertDialogDescription>
+              <div className="mt-6 flex flex-col gap-3">
+                <button
+                  ref={askBtn}
+                  type="button"
+                  onClick={send}
+                  className="h-14 w-full rounded-xl bg-brand px-4 font-medium text-foreground transition-transform hover:-translate-y-0.5"
+                >
+                  да, отправить заявку
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConfirm("support");
+                    reachGoal("lead_need_yandex_support");
+                  }}
+                  className="h-14 w-full rounded-xl border border-cream/30 px-4 font-medium transition-colors hover:bg-cream/10"
+                >
+                  мне нужна поддержка Яндекса
+                </button>
+              </div>
+            </>
+          )}
+        </AlertDialogContent>
+      </AlertDialog>
     </section>
   );
 };
