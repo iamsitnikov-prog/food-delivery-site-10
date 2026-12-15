@@ -32,7 +32,6 @@ type Props = {
   flag: (key: keyof CalcInput) => (v: boolean) => void;
   setUnit: (key: keyof CalcInput) => (u: Unit) => void;
   setDelivery: (v: DeliveryType) => void;
-  setYandexDelivery: (v: number) => void;
   setTaxMode: (v: TaxMode) => void;
   setSubscriptionPlan: (v: SubscriptionPlan) => void;
   setAdBase: (v: AdBase) => void;
@@ -51,7 +50,6 @@ const CalcForm = ({
   flag,
   setUnit,
   setDelivery,
-  setYandexDelivery,
   setTaxMode,
   setSubscriptionPlan,
   setAdBase,
@@ -153,30 +151,6 @@ const CalcForm = ({
                 ]}
                 hint="От способа доставки зависит ставка комиссии. Яндекс указывает её без НДС: 29,17% курьерами сервиса и 16,67% своими силами. С НДС 22% ресторан платит 35,59% и 20,34%."
               />
-
-              {input.deliveryType === "own" && (
-                <CalcToggle
-                  label="Кнопка вызова Яндекс Доставки"
-                  value={input.useYandexDelivery ? 1 : 0}
-                  onChange={setYandexDelivery}
-                  options={[
-                    { value: 0, label: "Не используем" },
-                    { value: 1, label: "Используем — +2,04%" },
-                  ]}
-                  hint="При работе со своими курьерами и вызове курьера Яндекс Доставки удерживают дополнительно 1,67% + НДС от стоимости заказа. С НДС 22% это 2,04%."
-                />
-              )}
-
-              {input.deliveryType === "own" && input.useYandexDelivery && (
-                <CalcField
-                  label="Доля заказов через кнопку"
-                  suffix="%"
-                  value={input.yandexDeliveryShare}
-                  onChange={set("yandexDeliveryShare")}
-                  step={5}
-                  hint="Сколько заказов своей доставки повезли курьеры Яндекс Доставки по кнопке. 2,04% берутся только с них."
-                />
-              )}
 
               <CalcToggle
                 label="Тариф Подписки"

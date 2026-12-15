@@ -30,9 +30,6 @@ const CompareModelCard = ({
     {m.note && <p className="mt-1.5 text-[max(12px,0.85em)] leading-snug text-cream-muted">{m.note}</p>}
     <div className="mt-3">
       <CompareRow label="Комиссия · commission" value={`−${money(m.commissionRub)} ₽`} muted />
-      {m.deliveryFeeRub > 0 && (
-        <CompareRow label="Кнопка Яндекс Доставки" value={`−${money(m.deliveryFeeRub)} ₽`} muted />
-      )}
       <CompareRow label="Продвижение · ad spend" value={`−${money(m.adRub)} ₽`} muted />
       {m.otherRub > 0 && (
         <CompareRow label="Подписка, возвраты, штрафы" value={`−${money(m.otherRub)} ₽`} muted />

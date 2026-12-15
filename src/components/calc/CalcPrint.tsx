@@ -101,9 +101,6 @@ const ChannelLines = ({ c }: { c: ChannelResult }) => {
     {c.subscriptionRub > 0 && (
       <Line label="Подписка · subscription" value={`−${o.fmt(o.subscriptionRub)} ₽`} />
     )}
-    {c.deliveryFeeRub > 0 && (
-      <Line label="Вызов Яндекс Доставки" value={`−${o.fmt(o.deliveryFeeRub)} ₽`} />
-    )}
     {c.adRub > 0 && <Line label="Продвижение · ad spend" value={`−${o.fmt(o.adRub)} ₽`} />}
     {c.marketingRub > 0 && <Line label="Маркетинг Ultima" value={`−${o.fmt(o.marketingRub)} ₽`} />}
     {c.promoRub > 0 && <Line label="Скидки · promo" value={`−${o.fmt(o.promoRub)} ₽`} />}
