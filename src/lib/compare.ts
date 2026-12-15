@@ -1,4 +1,4 @@
-import { money, percent, daysInMonth, daysInYear, COMMISSION_SERVICE, COMMISSION_OWN, YANDEX_DELIVERY_FEE } from "./calc";
+import { money, percent, daysInMonth, daysInYear, COMMISSION_SERVICE, COMMISSION_OWN } from "./calc";
 
 export type OwnMode = "staff" | "yandex";
 
@@ -28,7 +28,6 @@ export type CompareInput = {
   yandexKnowOrders: boolean;
   yandexOrders: number;
   yandexTotal: number;
-  yandexButtonFee: boolean;
 
   paidDeliveryEnabled: boolean;
   paidDeliveryTotal: number;
@@ -66,7 +65,6 @@ export const DEFAULT_COMPARE: CompareInput = {
   yandexKnowOrders: true,
   yandexOrders: 750,
   yandexTotal: 112500,
-  yandexButtonFee: true,
 
   paidDeliveryEnabled: false,
   paidDeliveryTotal: 0,
@@ -85,7 +83,6 @@ export type ModelResult = {
   note?: string;
   commissionRub: number;
   adRub: number;
-  deliveryFeeRub: number;
   otherRub: number;
   suppliesRub: number;
   withheldPerOrder: number;
@@ -127,8 +124,6 @@ export type CompareResult = {
 
 const clamp = (v: number, min = 0) => (Number.isFinite(v) && v > min ? v : min);
 
-export const YANDEX_BUTTON_FEE = YANDEX_DELIVERY_FEE;
-
 export const calculateCompare = (i: CompareInput): CompareResult => {
   const avgCheck = clamp(i.avgCheck);
   const orders = clamp(i.ordersPerDay);
@@ -151,7 +146,6 @@ export const calculateCompare = (i: CompareInput): CompareResult => {
     label: string,
     commissionShare: number,
     adShare: number,
-    deliveryFeeRubValue: number,
     staffCost: number,
     yandexCost: number,
     paidDeliveryIncome: number,
@@ -159,7 +153,7 @@ export const calculateCompare = (i: CompareInput): CompareResult => {
   ): ModelResult => {
     const commissionRub = pct(commissionShare);
     const adRub = pct(adShare);
-    const withheldPerOrder = commissionRub + adRub + deliveryFeeRubValue + otherRub;
+    const withheldPerOrder = commissionRub + adRub + otherRub;
     const payoutPerOrder = avgCheck - withheldPerOrder;
     const grossPerOrder = payoutPerOrder - foodCostRub - packagingRub - suppliesRub;
     const grossPerMonth = grossPerOrder * ordersPerMonth;
@@ -172,7 +166,6 @@ export const calculateCompare = (i: CompareInput): CompareResult => {
       note,
       commissionRub,
       adRub,
-      deliveryFeeRub: deliveryFeeRubValue,
       otherRub,
       suppliesRub,
       withheldPerOrder,
@@ -197,7 +190,6 @@ export const calculateCompare = (i: CompareInput): CompareResult => {
     "Курьеры сервиса",
     i.serviceCommission,
     i.serviceAdShare,
-    0,
     0,
     0,
     0,
@@ -226,7 +218,6 @@ export const calculateCompare = (i: CompareInput): CompareResult => {
     isStaff ? "Свои курьеры" : "Яндекс Доставка",
     i.ownCommission,
     i.ownAdShare,
-    !isStaff && i.yandexButtonFee ? pct(YANDEX_BUTTON_FEE) : 0,
     isStaff ? staffCostFull : 0,
     // Модель 2 с Яндекс Доставкой: её курьеры везут все заказы месяца.
     // Платим среднюю стоимость доставки за каждый заказ, а не сумму из отчёта,
@@ -243,10 +234,6 @@ export const calculateCompare = (i: CompareInput): CompareResult => {
 
   const hybridStaffCost = clamp(i.hybridCourierCount) * salaryPerCourier;
   const hybridYandexCost = hybridYandexOrders * yandexPerOrder;
-  const hybridButtonFee =
-    i.yandexButtonFee && ordersPerMonth > 0
-      ? (pct(YANDEX_BUTTON_FEE) * hybridYandexOrders) / ordersPerMonth
-      : 0;
   const hybridPaidIncome = isStaff && i.paidDeliveryEnabled
     ? (clamp(i.paidDeliveryTotal) * ownShare) / 100
     : 0;
@@ -257,7 +244,6 @@ export const calculateCompare = (i: CompareInput): CompareResult => {
         "Гибрид",
         i.ownCommission,
         i.ownAdShare,
-        hybridButtonFee,
         hybridStaffCost,
         hybridYandexCost,
         hybridPaidIncome,

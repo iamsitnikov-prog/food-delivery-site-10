@@ -254,13 +254,6 @@ const CompareInputs = ({ input, r, set, flag, onOwnMode, onYandexKnowOrders }: P
                   }
                 />
               </div>
-
-              <CalcCheck
-                label="Вызов курьера кнопкой — +2,04%"
-                hint="При вызове курьера Яндекс Доставки из приложения удерживают дополнительно 1,67% + НДС от стоимости заказа, с НДС 22% это 2,04%."
-                checked={input.yandexButtonFee}
-                onChange={flag("yandexButtonFee")}
-              />
             </>
           )}
         </div>

@@ -102,14 +102,8 @@ const Calculator = ({ mode = "all", hideCta = false }: { mode?: CalcMode; hideCt
       deliveryType: v,
       commission: v === "service" ? COMMISSION_SERVICE : COMMISSION_OWN,
       commissionUnit: "percent",
-      useYandexDelivery: v === "service" ? false : p.useYandexDelivery,
     }));
     reachGoal("calc_use", { mode, field: "deliveryType" });
-  };
-
-  const setYandexDelivery = (v: number) => {
-    setInput((p) => ({ ...p, useYandexDelivery: v === 1 }));
-    reachGoal("calc_use", { mode, field: "useYandexDelivery" });
   };
 
   const setSubscriptionPlan = (v: SubscriptionPlan) => {
@@ -177,7 +171,6 @@ const Calculator = ({ mode = "all", hideCta = false }: { mode?: CalcMode; hideCt
             flag={flag}
             setUnit={setUnit}
             setDelivery={setDelivery}
-            setYandexDelivery={setYandexDelivery}
             setTaxMode={setTaxMode}
             setSubscriptionPlan={setSubscriptionPlan}
             setAdBase={setAdBase}

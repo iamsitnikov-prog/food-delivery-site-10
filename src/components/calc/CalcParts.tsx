@@ -105,9 +105,6 @@ export const ChannelBlock = ({ c, title }: { c: ChannelResult; title: string }) 
     {c.subscriptionRub > 0 && (
       <Row label="Подписка · subscription" value={`−${o.fmt(o.subscriptionRub)} ₽`} muted />
     )}
-    {c.deliveryFeeRub > 0 && (
-      <Row label="Вызов Яндекс Доставки" value={`−${o.fmt(o.deliveryFeeRub)} ₽`} muted />
-    )}
     {c.adRub > 0 && <Row label="Продвижение · ad spend" value={`−${o.fmt(o.adRub)} ₽`} muted />}
     {c.marketingRub > 0 && (
       <Row label="Маркетинг Ultima" value={`−${o.fmt(o.marketingRub)} ₽`} muted />
