@@ -42,7 +42,6 @@ const BY_SLUG: Record<string, PostService> = {
   "kak-snizit-drr-na-agregatore": DRR,
   "reklamnye-vlozheniya-v-zakaz": DRR,
   "prodvizhenie-dostavki-na-yandex-ede": DRR,
-  "prodvizhenie-na-yandex-dostavke": DRR,
   "telegram-bot-otchety-yandex-eda": ANALITIKA,
   "akty-i-otchety-yandex-eda-13-dney": ANALITIKA,
   "referalnaya-programma-yandex-eda": S("nastroyka-aktsiy", "Настройка акций", "Подберём акции под вашу экономику"),

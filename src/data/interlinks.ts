@@ -91,7 +91,7 @@ export const INTERLINKS: Interlink[] = [
   post("индекс видимости", "kak-popast-v-top-vydachi"),
   post("медианное место", "kak-popast-v-top-vydachi"),
   post("коды классификации", "platformennaya-ekonomika-289-fz"),
-  post("стартовых бонусов", "bystryy-start-4-shaga"),
+  post("стартовых бонусов", "pervyy-mesyats-na-yandex-ede"),
   post("апелляцию", "shtrafy-i-uderzhaniya-yandex-eda"),
   post("стоп-листу", "kak-snizit-otmeny-zakazov"),
   // Статьи, которых 22.11.2026 не было в поиске Яндекса: больше ссылок из текста других статей.

@@ -80,7 +80,6 @@ export const SERVICE_RESOURCES: Record<string, ResourceLink[]> = {
   ],
   "snizhenie-drr": [
     BLOG("prodvizhenie-dostavki-na-yandex-ede", "Продвижение доставки на Яндекс Еде", "Как вырастить канал"),
-    BLOG("prodvizhenie-na-yandex-dostavke", "Продвижение на Яндекс Доставке", "Чем отличается от Яндекс Еды"),
     BLOG("kakoy-drr-normalnyy-dlya-restorana", "Какой ДРР нормальный", "Как посчитать свою норму", "2026-11-05"),
     BLOG("marketing-dostavki-edy", "Маркетинг доставки еды", "Каналы и бюджет", "2026-10-15"),
     BLOG("kak-snizit-drr-na-agregatore", "Как снизить ДРР", "Разбор по шагам"),
