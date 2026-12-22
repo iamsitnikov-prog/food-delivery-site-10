@@ -9,7 +9,7 @@ import { QUIZ_QUESTIONS } from "../src/data/quiz";
 import { CALC_PAGES, VISIBLE_CALC_PAGES } from "../src/data/calculators";
 import { CHECKLIST_PAGES } from "../src/data/checklists";
 import { READ_CHANNELS } from "../src/data/channels";
-import { LIVE_CASE_GROUPS, LIVE_CASES_COUNT, LIVE_CASES_PERIOD } from "../src/data/live-cases";
+import { LIVE_CASE_GROUPS, LIVE_CASES_COUNT, LIVE_CASES_PERIOD, HOME_LIVE_CASES } from "../src/data/live-cases";
 import { QUIZZES } from "../src/data/quizzes";
 import { MINI_QUIZZES } from "../src/data/mini-quizzes";
 import { MINI_ABOUT } from "../src/data/mini-quiz-about";
@@ -1531,6 +1531,9 @@ ${HOME_CASES.map(
 <p>Было: ${esc(clean(c.before))}. Стало: ${esc(clean(c.after))}.</p>
 <p>${esc(clean(c.what))}</p>`,
   ).join("\n")}
+<h3 id="live-cases">Живые кейсы: скриншоты из кабинета</h3>
+<ul>${HOME_LIVE_CASES.map((c) => `<li>${esc(clean(c.title))}. ${esc(clean(c.text))}</li>`).join("")}</ul>
+<p><a href="/keysy">Все живые кейсы: ${LIVE_CASES_COUNT} скриншотов из кабинета Яндекс Еды</a></p>
 <p>Кейсы по городам: ${CITY_PAGES.map(
     (c) => `<a href="/goroda/${c.slug}">${esc(clean(c.navLabel))}</a>`,
   ).join(" · ")}</p>

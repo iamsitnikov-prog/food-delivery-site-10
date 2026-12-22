@@ -5,6 +5,7 @@ import { useState } from "react";
 import Icon from "@/components/ui/icon";
 import useReveal from "@/hooks/use-reveal";
 import CountUp from "./CountUp";
+import LiveCasesStrip from "./LiveCasesStrip";
 
 const HERO_STAT = { v: "2,6", unit: "млрд ₽", l: "выручка проектов, которые ведём" };
 
@@ -135,6 +136,8 @@ const Results = () => {
             </button>
           </div>
         )}
+
+        <LiveCasesStrip />
       </div>
     </section>
   );

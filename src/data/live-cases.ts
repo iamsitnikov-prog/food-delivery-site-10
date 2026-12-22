@@ -376,3 +376,21 @@ export const LIVE_CASE_GROUPS: LiveCaseGroup[] = [
 ];
 
 export const LIVE_CASES_COUNT = LIVE_CASE_GROUPS.reduce((n, g) => n + g.items.length, 0);
+
+// Лучшие скриншоты для карусели на главной (блок «результаты в цифрах»).
+const HOME_LIVE_FILES = [
+  "01-88-restoranov-vyruchka",
+  "08-askaneli",
+  "20-restoran-2-tochki-rost-v-4-raza",
+  "25-tekstura",
+  "29-set-bolee-100-tochek-drr",
+  "33-faces-drr",
+  "40-faces-gosti",
+  "46-top-5-vydachi",
+];
+
+export const HOME_LIVE_CASES: (LiveCase & { group: string })[] = HOME_LIVE_FILES.flatMap((f) =>
+  LIVE_CASE_GROUPS.flatMap((g) =>
+    g.items.filter((c) => c.img.endsWith(`/${f}.webp`)).map((c) => ({ ...c, group: g.id })),
+  ),
+);
