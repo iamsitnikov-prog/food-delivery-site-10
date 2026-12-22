@@ -304,7 +304,7 @@ const SeoLanding = () => {
                   {page.price.value}
                 </div>
                 <p className="mt-3 text-[0.95em] leading-snug text-cream-muted">{page.price.text}</p>
-                <div className="mt-6 flex flex-wrap gap-3 md:mt-auto">
+                <div className="mt-6 flex flex-wrap gap-3 md:mt-auto md:pt-6">
                   <a
                     href="#lead"
                     className="inline-flex items-center justify-center rounded-xl bg-brand px-6 py-3.5 font-medium text-foreground"

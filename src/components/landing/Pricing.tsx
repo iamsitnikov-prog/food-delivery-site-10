@@ -2,6 +2,7 @@ import { HOME_PLANS as PLANS } from "@/data/home";
 import { SWIPE, SWIPE_ITEM } from "./swipe";
 import Icon from "@/components/ui/icon";
 import useReveal from "@/hooks/use-reveal";
+import OneOffServices from "./OneOffServices";
 
 
 const Pricing = () => {
@@ -84,6 +85,8 @@ const Pricing = () => {
       <p className="reveal mt-6 text-[max(12px,0.82em)] text-muted-foreground">
         * Цена за одну точку (один ресторан на сервисе). Оплата сразу за 3 месяца: 75 000 ₽ по тарифу «для действующих» и 105 000 ₽ по тарифу «для новичков». На 1 месяц ведение не берём: за месяц стратегия не успевает заработать и дать результат. Для сетей от 2 точек условия по коммерческому предложению.
       </p>
+
+      <OneOffServices />
     </section>
   );
 };

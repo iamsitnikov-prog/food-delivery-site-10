@@ -92,5 +92,6 @@ const BY_SERVICE: Record<string, StudioKind> = {
   "nastroyka-aktsiy": "analytics",
   "zapusk-seti-restoranov": "analytics",
   "konsultatsiya-restoratora": "analytics",
+  "proektnaya-rabota": "analytics",
 };
 export const studioForService = (slug: string): StudioKind | undefined => BY_SERVICE[slug];

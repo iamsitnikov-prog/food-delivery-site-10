@@ -81,6 +81,7 @@ const BY_SERVICE: Record<string, string[]> = {
   "podklyuchenie-samovyvoza": ["avtomatizaciya", "dostavka"],
   "rabota-s-otmenami": ["avtomatizaciya"],
   "konsultatsiya-restoratora": ["dostavka", "analitika"],
+  "proektnaya-rabota": ["dostavka", "avtomatizaciya"],
   "spetsialist-po-yandex-ede": ["analitika", "avtomatizaciya"],
 };
 

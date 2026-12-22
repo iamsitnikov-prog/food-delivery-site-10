@@ -61,6 +61,7 @@ import {
   HOME_SERVICE_LINKS,
 } from "../src/data/home";
 import { NAV, USEFUL_LINKS } from "../src/components/landing/nav-links";
+import { ONE_OFF_SERVICES } from "../src/data/one-off";
 import { PAY_PRODUCTS, SELLER_INN, SELLER_OGRNIP, formatRub } from "../src/data/payments";
 import { OFFER_SECTIONS } from "../src/data/offer";
 
@@ -1507,6 +1508,8 @@ ${HOME_PLANS.map(
 <ul>${pl.items.map((i) => `<li>${esc(clean(i))}</li>`).join("")}</ul>`,
   ).join("\n")}
 <p>Тарифы оплачиваются сразу за 3 месяца. На 1 месяц ведение не берём: за месяц стратегия не успевает заработать и дать результат.</p>
+<h3>Разовые услуги</h3>
+<ul>${ONE_OFF_SERVICES.map((s) => `<li><a href="${s.to}">${esc(s.name)}</a>: ${esc(s.price)} ${esc(s.period)}. ${esc(clean(s.note))}</li>`).join("")}</ul>
 <p>Владеете сетью — условия индивидуальные. Расчёт экономики: <a href="/kalkulyatory">калькуляторы</a>, проверка отчёта: <a href="/razbor-otchetov">разбор отчётов</a>.</p>
 
 <h2 id="team">Кто мы</h2>
@@ -1628,7 +1631,7 @@ console.log(`Sitemap: ${sitemapRoutes.length} страниц`);
   const cities = CITY_PAGES.map((p) => ({ p, url: `${SITE}/goroda/${p.slug}` }));
   const posts = [...BLOG_POSTS].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
   const plans = HOME_PLANS.map((x) => `- Тариф «${x.name}»: ${x.price} ${x.period.replace("*", "")}. ${clean(x.text)}. Входит: ${x.items.join(", ")}.`);
-  const once = PAY_PRODUCTS.map((x) => `- ${x.title}: ${formatRub(x.price)} (${x.note}).`);
+  const once = ONE_OFF_SERVICES.map((x) => `- ${x.name}: ${x.price} ${x.period} (${x.note}). Страница: ${SITE}${x.to}`);
   const people = TEAM_PEOPLE.map((x) => `- ${x.name}: ${x.role}; опыт: ${x.exp}. ${x.facts.join("; ")}.`);
   const head = [
     "# agregatory.pro",

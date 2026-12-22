@@ -180,6 +180,13 @@ export const SERVICE_RESOURCES: Record<string, ResourceLink[]> = {
     CALC("rentabelnost-zakaza", "Рентабельность заказа", "Начните с экономики одного заказа"),
     GLOSSARY("drr", "Что такое ДРР", "Базовая метрика здоровья рекламы"),
   ],
+  "proektnaya-rabota": [
+    BLOG("kak-otkryt-dostavku-edy", "Как открыть доставку еды с нуля", "Модели, документы и расходы"),
+    BLOG("dark-kitchen-kak-otkryt", "Дарк китчен", "Как запустить кухню только на доставку"),
+    BLOG("set-restoranov-na-agregatore", "Сеть ресторанов на агрегаторе", "Как вести несколько точек"),
+    BLOG("menedzher-po-agregatoram", "Менеджер по агрегаторам", "Что умеет и чем занят"),
+    CALC("model-dostavki", "Модель доставки", "Сравните варианты на своих цифрах"),
+  ],
   "konsultatsiya-restoratora": [
     BLOG("chibbis-dlya-restorana", "Чиббис для ресторана", "Подключение и условия", "2026-10-15"),
     BLOG("agentstvo-po-prodvizheniyu-na-yandex-ede", "Агентство по продвижению на Яндекс Еде", "Когда нужно и как выбрать"),
