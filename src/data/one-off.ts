@@ -21,6 +21,7 @@ const paid = (code: string, name: string, to: string, period = "разово"): 
 
 export const ONE_OFF_SERVICES: OneOffService[] = [
   paid("menyu", "Продающее меню для доставки", "/uslugi/sostavlenie-menyu"),
+  paid("foto-paket", "Пакет фото блюд", "/uslugi/fotokontent-dlya-menyu", "за 50 фото"),
   paid("konsultaciya", "Консультация", "/uslugi/konsultatsiya-restoratora"),
   paid("tri-konsultacii", "Три консультации", "/uslugi/konsultatsiya-restoratora", "за три встречи"),
   paid("audit", "Аудит ресторана", "/uslugi/audit-kabineta"),

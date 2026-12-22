@@ -28,6 +28,7 @@ const PAY_BY_SLUG: Record<string, string> = {
   "audit-kabineta": "audit",
   "konsultatsiya-restoratora": "konsultaciya",
   "sostavlenie-menyu": "menyu",
+  "fotokontent-dlya-menyu": "foto-paket",
   "obuchenie-personala": "kurs-komandy",
 };
 

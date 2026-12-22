@@ -9,7 +9,7 @@ export const SELLER_INN = "632509481120";
 export const SELLER_OGRNIP = "325632700100793";
 
 export type PayProduct = {
-  code: "konsultaciya" | "tri-konsultacii" | "audit" | "menyu" | "kurs-komandy";
+  code: "konsultaciya" | "tri-konsultacii" | "audit" | "menyu" | "foto-paket" | "kurs-komandy";
   title: string;
   short: string;
   price: number; // 0 — сумму вводит клиент
@@ -41,6 +41,14 @@ export const PAY_PRODUCTS: PayProduct[] = [
     price: 50000,
     note: "до 200 блюд за 7 дней: отбор, разделы, описания, маржа, комбо, загрузка и модерация",
     icon: "UtensilsCrossed",
+  },
+  {
+    code: "foto-paket",
+    title: "Пакет фото блюд для доставки, 50 штук",
+    short: "пакет фото блюд",
+    price: 5000,
+    note: "50 ваших снимков блюд приводим к единому стилю: фон, свет, кадр и формат для карточки доставки",
+    icon: "Camera",
   },
   {
     code: "audit",

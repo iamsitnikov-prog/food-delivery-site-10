@@ -24,6 +24,7 @@ const SERVICE_GROUPS: { title: string; hint: string; items: string[] }[] = [
     hint: "без тарифа",
     items: [
       "меню для доставки",
+      "пакет фото блюд",
       "консультация",
       "три консультации",
       "аудит",
@@ -38,6 +39,7 @@ const STATUSES = SERVICE_GROUPS.flatMap((g) => g.items);
 // Страница услуги → услуга, выбранная в форме заранее.
 const STATUS_BY_SLUG: Record<string, string> = {
   "sostavlenie-menyu": "меню для доставки",
+  "fotokontent-dlya-menyu": "пакет фото блюд",
   "konsultatsiya-restoratora": "консультация",
   "audit-kabineta": "аудит",
   "obuchenie-personala": "курс по работе с агрегатором",

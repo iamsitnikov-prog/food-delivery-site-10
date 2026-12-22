@@ -4,6 +4,8 @@ import Icon from "@/components/ui/icon";
 import { nbsp } from "@/lib/typo";
 import usePayEnabled from "@/hooks/use-pay-enabled";
 
+const N = ONE_OFF_SERVICES.length;
+
 const btn =
   "relative z-10 inline-flex items-center gap-2 rounded-xl bg-foreground px-4 py-2.5 text-[max(13px,0.95em)] font-medium text-background transition-transform hover:-translate-y-0.5";
 
@@ -20,10 +22,13 @@ const OneOffServices = () => {
         Можно заказать без тарифа, когда нужна одна конкретная работа.
       </p>
       <ul className="mt-5 grid gap-3 md:mt-8 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
-        {ONE_OFF_SERVICES.map((s) => (
+        {ONE_OFF_SERVICES.map((s, i) => (
           <li
             key={s.name}
-            className="relative flex h-full flex-col rounded-[20px] bg-pale p-4 transition-transform duration-500 hover:-translate-y-1 md:rounded-[24px] md:p-6"
+            className={`relative flex h-full flex-col rounded-[20px] bg-pale p-4 transition-transform duration-500 hover:-translate-y-1 md:rounded-[24px] md:p-6 ${
+              // Последняя карточка не должна висеть одна в ряду: растягиваем её на весь ряд.
+              i === N - 1 ? `${N % 2 === 1 ? "md:col-span-2" : ""} ${N % 3 === 1 ? "lg:col-span-3" : N % 3 === 2 ? "lg:col-span-2" : "lg:col-span-1"}` : ""
+            }`}
           >
             <span className="flex items-start justify-between gap-3">
               <Link
