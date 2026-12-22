@@ -16,9 +16,6 @@ export type CalcInput = {
   subscriptionShare: number;
   subscriptionUnit: Unit;
   restaurantCount: number;
-  useYandexDelivery: boolean;
-  /** Доля заказов, которые повезли курьеры Яндекс Доставки по кнопке, %. */
-  yandexDeliveryShare: number;
   marketingShare: number;
   aggAdShare: number;
   aggAdUnit: Unit;
@@ -97,11 +94,8 @@ export const COMMISSION_SERVICE_NET = 29.17;
 export const COMMISSION_OWN_NET = 16.67;
 export const COMMISSION_SERVICE = 35.59;
 export const COMMISSION_OWN = 20.34;
-// Услуги курьеров-партнёров Яндекс Доставки: по справке 1,67% + НДС от суммы заказа (снимок 03.12.2026).
-export const YANDEX_DELIVERY_FEE_NET = 1.67;
-export const YANDEX_DELIVERY_FEE = 2.04;
-// Доля заказов своей доставки, которые повезли курьеры Яндекс Доставки по кнопке: сбор берётся только с них.
-export const YANDEX_DELIVERY_SHARE_DEFAULT = 30;
+// Отдельного процента за вызов курьера Яндекс Доставки кнопкой нет: Яндекс подтвердил
+// Юрию 15.12.2026, что 2% (1,67% + НДС) не удерживаются. Поэтому в расчётах его нет.
 // Маркетинговые услуги Ultima: 1,67% + НДС или 4,17% + НДС, с НДС 22% это 2,04% и 5,09%.
 export const ULTIMA_RATE_LOW = 2.04;
 export const ULTIMA_RATE_HIGH = 5.09;
@@ -223,8 +217,6 @@ export const DEFAULTS: CalcInput = {
   subscriptionShare: SUBSCRIPTION_RATE,
   subscriptionUnit: "percent",
   restaurantCount: 1,
-  useYandexDelivery: false,
-  yandexDeliveryShare: YANDEX_DELIVERY_SHARE_DEFAULT,
   marketingShare: 0,
   aggAdShare: 15,
   aggAdUnit: "percent",
@@ -372,7 +364,6 @@ export type ChannelResult = {
   commissionRub: number;
   subscriptionRub: number;
   subscriptionFixedPerMonth: number;
-  deliveryFeeRub: number;
   adRub: number;
   promoRub: number;
   marketingRub: number;
@@ -519,7 +510,7 @@ export const percent = (v: number, digits = 1) =>
 // а итоги получаются вычитанием показанных строк — столбик сходится всегда.
 export const orderView = (c: ChannelResult) => {
   const all = [
-    c.avgCheck, c.serviceFeeRub, c.commissionRub, c.subscriptionRub, c.deliveryFeeRub,
+    c.avgCheck, c.serviceFeeRub, c.commissionRub, c.subscriptionRub,
     c.adRub, c.marketingRub, c.promoRub, c.refundRub, c.penaltyRub,
     c.foodCostRub, c.packagingRub, c.suppliesRub, c.writeOffRub, c.royaltyRub,
   ];
@@ -532,7 +523,6 @@ export const orderView = (c: ChannelResult) => {
     serviceFeeRub: rd(c.serviceFeeRub),
     commissionRub: rd(c.commissionRub),
     subscriptionRub: rd(c.subscriptionRub),
-    deliveryFeeRub: rd(c.deliveryFeeRub),
     adRub: rd(c.adRub),
     marketingRub: rd(c.marketingRub),
     promoRub: rd(c.promoRub),
@@ -546,7 +536,7 @@ export const orderView = (c: ChannelResult) => {
   };
   const income = rd(v.avgCheck + v.serviceFeeRub);
   const payout = rd(
-    income - v.commissionRub - v.subscriptionRub - v.deliveryFeeRub - v.adRub -
+    income - v.commissionRub - v.subscriptionRub - v.adRub -
       v.marketingRub - v.promoRub - v.refundRub - v.penaltyRub,
   );
   const profit = rd(
@@ -566,7 +556,6 @@ const EMPTY_CHANNEL: ChannelResult = {
   commissionRub: 0,
   subscriptionRub: 0,
   subscriptionFixedPerMonth: 0,
-  deliveryFeeRub: 0,
   adRub: 0,
   promoRub: 0,
   marketingRub: 0,
@@ -605,7 +594,6 @@ type ChannelParams = {
   subscriptionShare?: number;
   subscriptionUnit?: Unit;
   subscriptionFixedPerMonth?: number;
-  deliveryFeeShare?: number;
   adShare: number;
   adUnit?: Unit;
   adReach?: number;
@@ -640,7 +628,6 @@ const computeChannel = (p: ChannelParams, shared: CalcInput): ChannelResult => {
     ordersPerMonthRaw > 0 ? subscriptionFixedPerMonth / ordersPerMonthRaw : 0;
   const subscriptionRub =
     amount(p.subscriptionShare ?? 0, p.subscriptionUnit) + subscriptionFixedPerOrder;
-  const deliveryFeeRub = pct(p.deliveryFeeShare ?? 0);
   const adReachFactor = Math.min(100, Math.max(0, p.adReach ?? 100)) / 100;
   const adRub = amount(p.adShare, p.adUnit) * adReachFactor;
   const promoRub = amount(p.promoShare, p.promoUnit);
@@ -655,7 +642,6 @@ const computeChannel = (p: ChannelParams, shared: CalcInput): ChannelResult => {
   const totalWithheldRub =
     commissionRub +
     subscriptionRub +
-    deliveryFeeRub +
     adRub +
     promoRub +
     marketingRub +
@@ -704,7 +690,6 @@ const computeChannel = (p: ChannelParams, shared: CalcInput): ChannelResult => {
     income -
     commissionRub -
     subscriptionRub -
-    deliveryFeeRub -
     refundRub -
     penaltyRub -
     royaltyRub -
@@ -734,7 +719,6 @@ const computeChannel = (p: ChannelParams, shared: CalcInput): ChannelResult => {
     income,
     commissionRub,
     subscriptionRub,
-    deliveryFeeRub,
     adRub,
     promoRub,
     marketingRub,
@@ -782,10 +766,6 @@ export const calculate = (input: CalcInput): CalcResult => {
       // ресторан: на его заказы ложится только его доля.
       subscriptionFixedPerMonth:
         input.subscriptionPlan === "business" ? businessFixedFeePerRestaurant(input.restaurantCount) : 0,
-      deliveryFeeShare:
-        input.deliveryType === "own" && input.useYandexDelivery
-          ? (YANDEX_DELIVERY_FEE * Math.min(100, Math.max(0, input.yandexDeliveryShare ?? YANDEX_DELIVERY_SHARE_DEFAULT))) / 100
-          : 0,
       adShare: input.aggAdShare,
       adUnit: input.aggAdUnit,
       adReach: input.aggAdBase === "promoted" ? input.aggAdReach : 100,
