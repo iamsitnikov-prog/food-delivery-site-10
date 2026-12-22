@@ -17,10 +17,12 @@ import { SEMCORE_POSTS } from "./posts/semcore";
 import { WS_ECONOMY_POSTS } from "./posts/ws-economy";
 import { WS_LAUNCH_POSTS } from "./posts/ws-launch";
 import { WS_OPS_POSTS } from "./posts/ws-ops";
+import { WINTER_POSTS } from "./posts/winter";
 
 export type { PostBlock, BlogPost } from "./blog-types";
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...WINTER_POSTS,
   ...WS_ECONOMY_POSTS,
   ...WS_LAUNCH_POSTS,
   ...WS_OPS_POSTS,
