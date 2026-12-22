@@ -10,11 +10,13 @@ export type OneOffService = {
   period: string;
   to: string;
   icon: string;
+  /** Код товара для онлайн-оплаты; у проектной работы его нет. */
+  pay?: string;
 };
 
 const paid = (code: string, name: string, to: string, period = "разово"): OneOffService => {
   const p = PAY_PRODUCTS.find((x) => x.code === code)!;
-  return { name, note: p.note, price: formatRub(p.price), period, to, icon: p.icon };
+  return { name, note: p.note, price: formatRub(p.price), period, to, icon: p.icon, pay: code };
 };
 
 export const ONE_OFF_SERVICES: OneOffService[] = [
