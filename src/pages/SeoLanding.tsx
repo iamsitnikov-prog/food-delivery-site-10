@@ -386,6 +386,7 @@ const SeoLanding = () => {
       <LeadForm
         key={page.slug}
         service={page.kind === "service" ? page.navLabel : ""}
+        serviceSlug={page.kind === "service" ? page.slug : ""}
         defaultCity={
           page.kind === "city" && !["Казахстан", "Беларусь", "Узбекистан", "Армения"].includes(page.navLabel) ? page.navLabel : ""
         }

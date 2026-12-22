@@ -15,15 +15,36 @@ import useReveal from "@/hooks/use-reveal";
 import { reachGoal } from "@/lib/metrika";
 import { sourcePayload } from "@/lib/attribution";
 
-const STATUSES = [
-  "бесплатный анализ",
-  "тариф для действующих",
-  "тариф для новичков",
-  "консультация",
-  "аудит",
-  "курс по работе с агрегатором",
-  "другое",
+// Услуги в форме по типам (22.12.2026). Прежние названия сохранены: по ним считается отчёт в CRM.
+const SERVICE_GROUPS: { title: string; hint: string; items: string[] }[] = [
+  { title: "бесплатно", hint: "", items: ["бесплатный анализ"] },
+  { title: "ведение", hint: "от 3 месяцев", items: ["тариф для действующих", "тариф для новичков"] },
+  {
+    title: "разовые услуги",
+    hint: "без тарифа",
+    items: [
+      "меню для доставки",
+      "консультация",
+      "три консультации",
+      "аудит",
+      "курс по работе с агрегатором",
+      "проектная работа",
+    ],
+  },
+  { title: "не знаю, что выбрать", hint: "", items: ["другое"] },
 ];
+const STATUSES = SERVICE_GROUPS.flatMap((g) => g.items);
+
+// Страница услуги → услуга, выбранная в форме заранее.
+const STATUS_BY_SLUG: Record<string, string> = {
+  "sostavlenie-menyu": "меню для доставки",
+  "konsultatsiya-restoratora": "консультация",
+  "audit-kabineta": "аудит",
+  "obuchenie-personala": "курс по работе с агрегатором",
+  "proektnaya-rabota": "проектная работа",
+  "spetsialist-po-yandex-ede": "тариф для действующих",
+  "podklyuchenie-k-yandex-ede": "тариф для новичков",
+};
 
 const CHANNELS = ["Телефон", "Telegram", "WhatsApp", "MAX"];
 
@@ -84,13 +105,23 @@ const ChipGroup = ({
 
 // defaultCity: на страницах городов город подставляется сам, посетитель может его поправить.
 // service: название услуги со страницы услуги, уходит в начало комментария заявки.
-const LeadForm = ({ defaultCity = "", service = "" }: { defaultCity?: string; service?: string }) => {
+// serviceSlug: адрес страницы услуги; если для неё есть пункт в форме, он выбран заранее.
+const LeadForm = ({
+  defaultCity = "",
+  service = "",
+  serviceSlug = "",
+}: {
+  defaultCity?: string;
+  service?: string;
+  serviceSlug?: string;
+}) => {
+  const initialStatus = STATUS_BY_SLUG[serviceSlug] ?? STATUSES[0];
   const ref = useReveal<HTMLElement>();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [place, setPlace] = useState("");
   const [city, setCity] = useState(defaultCity);
-  const [status, setStatus] = useState(STATUSES[0]);
+  const [status, setStatus] = useState(initialStatus);
   const [channel, setChannel] = useState(CHANNELS[0]);
   const [onYandex, setOnYandex] = useState("");
   const [points, setPoints] = useState("");
@@ -181,7 +212,7 @@ const LeadForm = ({ defaultCity = "", service = "" }: { defaultCity?: string; se
     setPlace("");
     setCity(defaultCity);
     setComment("");
-    setStatus(STATUSES[0]);
+    setStatus(initialStatus);
     setChannel(CHANNELS[0]);
     setOnYandex("");
     setPoints("");
@@ -309,26 +340,46 @@ const LeadForm = ({ defaultCity = "", service = "" }: { defaultCity?: string; se
                   aria-label="Выберите услугу"
                   className="h-12 w-full rounded-xl border border-cream/25 bg-transparent px-4 text-[0.94em] text-cream sm:hidden"
                 >
-                  {STATUSES.map((s) => (
-                    <option key={s} value={s} className="bg-surface text-cream">
-                      {s}
-                    </option>
+                  {SERVICE_GROUPS.map((g) => (
+                    <optgroup key={g.title} label={g.hint ? `${g.title}, ${g.hint}` : g.title} className="bg-surface text-cream">
+                      {g.items.map((s) => (
+                        <option key={s} value={s} className="bg-surface text-cream">
+                          {s}
+                        </option>
+                      ))}
+                    </optgroup>
                   ))}
                 </select>
-                <div className="hidden flex-wrap gap-2 sm:flex">
-                  {STATUSES.map((s) => (
-                    <button
-                      type="button"
-                      key={s}
-                      onClick={() => setStatus(s)}
-                      className={`rounded-full border px-4 py-2 text-[max(12px,0.94em)] transition-colors ${
-                        status === s
-                          ? "border-brand bg-brand text-foreground"
-                          : "border-cream/20 text-cream-muted hover:border-brand hover:text-cream"
-                      }`}
+                <div className="hidden divide-y divide-cream/10 rounded-2xl border border-cream/15 px-4 sm:block">
+                  {SERVICE_GROUPS.map((g) => (
+                    <div
+                      key={g.title}
+                      role="group"
+                      aria-label={g.title}
+                      className="grid gap-x-4 gap-y-2 py-3 md:grid-cols-[130px_1fr] md:items-start"
                     >
-                      {s}
-                    </button>
+                      <p className="pt-2 text-[max(12px,0.82em)] leading-tight text-cream-muted">
+                        <span className="font-semibold text-cream">{g.title}</span>
+                        {g.hint && <span className="block">{g.hint}</span>}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {g.items.map((s) => (
+                          <button
+                            type="button"
+                            key={s}
+                            aria-pressed={status === s}
+                            onClick={() => setStatus(s)}
+                            className={`rounded-full border px-4 py-2 text-[max(12px,0.94em)] transition-colors ${
+                              status === s
+                                ? "border-brand bg-brand text-foreground"
+                                : "border-cream/20 text-cream-muted hover:border-brand hover:text-cream"
+                            }`}
+                          >
+                            {s}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
