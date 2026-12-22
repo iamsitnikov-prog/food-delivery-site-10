@@ -787,9 +787,47 @@ const Docs = () => {
   const [confirmReset, setConfirmReset] = useState(false);
   const [pins, setPins] = useState<{ id: string; name: string; own: boolean; at: string }[]>([]);
   const [pinsMsg, setPinsMsg] = useState("");
+  const [tplInfo, setTplInfo] = useState<Record<string, { at: string; backups: number }>>({});
+  const [tplMsg, setTplMsg] = useState("");
+  const [tplBusy, setTplBusy] = useState(false);
+  const loadTplInfo = () => user.admin && key && api(key, "a=tplinfo").then((d) => setTplInfo(d.tpl || {})).catch(() => {});
+  const putTpl = (name: string, file: File | undefined) => {
+    if (!file) return;
+    const label = name === "ip" ? "ИП" : "ООО";
+    if (!/\.docx$/i.test(file.name)) {
+      setTplMsg("Нужен файл Word (.docx)");
+      return;
+    }
+    const fd = new FormData();
+    fd.append("name", name);
+    fd.append("file", file);
+    setTplBusy(true);
+    setTplMsg("");
+    api(key, "a=tplput", { method: "POST", body: fd })
+      .then((d) => {
+        setTplMsg(`Шаблон ${label} обновлён в кабинетах: ${(d.users || []).length}. Прежний сохранён, его можно вернуть.`);
+        loadTplInfo();
+      })
+      .catch((e) => setTplMsg((e as Error).message))
+      .finally(() => setTplBusy(false));
+  };
+  const backTpl = (name: string) => {
+    const fd = new FormData();
+    fd.append("name", name);
+    setTplBusy(true);
+    setTplMsg("");
+    api(key, "a=tplback", { method: "POST", body: fd })
+      .then(() => {
+        setTplMsg(`Шаблон ${name === "ip" ? "ИП" : "ООО"}: возвращён прежний.`);
+        loadTplInfo();
+      })
+      .catch((e) => setTplMsg((e as Error).message))
+      .finally(() => setTplBusy(false));
+  };
   const loadPins = () => user.admin && key && api(key, "a=pins").then((d) => setPins(d.users || [])).catch(() => {});
   useEffect(() => {
     loadPins();
+    loadTplInfo();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user.admin, key]);
   const missing: Missing = {
@@ -1845,6 +1883,45 @@ const Docs = () => {
                   ))}
                 </ul>
                 {pinsMsg && <p className="mt-2 text-[max(12px,0.82em)] text-green-700">{pinsMsg}</p>}
+              </div>
+            )}
+            {user.admin && (
+              <div className="mt-4 rounded-[24px] bg-surface p-6 text-cream">
+                <h2 className="font-display text-[1.2em] font-semibold">шаблоны договора ведения</h2>
+                <p className="mt-1 text-[max(12px,0.8em)] text-cream-muted">
+                  Видно только вам. Новый файл Word заменяет шаблон сразу во всех кабинетах. Прежний сохраняется, его можно вернуть.
+                </p>
+                <ul className="mt-3 space-y-3 text-[0.9em]">
+                  {["ip", "ooo"].map((n) => (
+                    <li key={n} className="border-t border-cream/15 pt-2">
+                      <b>{n === "ip" ? "ИП" : "ООО"}</b>
+                      <span className="block text-[0.85em] text-cream-muted">
+                        {tplInfo[n]?.at ? `стоит с ${new Date(tplInfo[n].at).toLocaleDateString("ru-RU")}` : "шаблон не найден"}
+                      </span>
+                      <span className="mt-2 flex flex-wrap items-center gap-2">
+                        <label className={`cursor-pointer rounded-lg border border-cream/30 px-3 py-1.5 text-[0.85em] ${tplBusy ? "pointer-events-none opacity-50" : ""}`}>
+                          загрузить новый
+                          <input
+                            type="file"
+                            accept=".docx"
+                            className="hidden"
+                            disabled={tplBusy}
+                            onChange={(e) => {
+                              putTpl(n, e.target.files?.[0]);
+                              e.target.value = "";
+                            }}
+                          />
+                        </label>
+                        {(tplInfo[n]?.backups || 0) > 0 && (
+                          <button type="button" disabled={tplBusy} onClick={() => backTpl(n)} className="rounded-lg border border-cream/30 px-3 py-1.5 text-[0.85em] disabled:opacity-50">
+                            вернуть прежний
+                          </button>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                {tplMsg && <p className="mt-2 text-[max(12px,0.82em)] text-green-700">{tplMsg}</p>}
               </div>
             )}
           </aside>
