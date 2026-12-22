@@ -9,6 +9,7 @@ import { QUIZ_QUESTIONS } from "../src/data/quiz";
 import { CALC_PAGES, VISIBLE_CALC_PAGES } from "../src/data/calculators";
 import { CHECKLIST_PAGES } from "../src/data/checklists";
 import { READ_CHANNELS } from "../src/data/channels";
+import { LIVE_CASE_GROUPS, LIVE_CASES_COUNT, LIVE_CASES_PERIOD } from "../src/data/live-cases";
 import { QUIZZES } from "../src/data/quizzes";
 import { MINI_QUIZZES } from "../src/data/mini-quizzes";
 import { MINI_ABOUT } from "../src/data/mini-quiz-about";
@@ -928,6 +929,27 @@ ${CONCLUSIONS.map((c) => `<h3>${esc(clean(c.h))}</h3><p>${esc(clean(c.p))}</p>`)
 });
 
 pages.push({
+  route: "/keysy",
+  title: "Живые кейсы: скриншоты из кабинета Яндекс Еды | agregatory.pro",
+  description:
+    "Скриншоты статистики ресторанов, которые мы ведём на Яндекс Еде: выручка, заказы, продвижение и ДРР, постоянные гости, рейтинг и место в выдаче за 12 месяцев.",
+  body: `<h1>Живые кейсы: скриншоты из кабинета</h1>
+<p>${LIVE_CASES_COUNT} скриншотов статистики ресторанов, которые мы ведём на Яндекс Еде. Период везде один: 12 месяцев, ${LIVE_CASES_PERIOD}, в сравнении с предыдущими 12 месяцами.</p>
+<p>Красная обводка добавлена нами, цифры не менялись. Там, где ресторан нельзя называть, вместо названия стоит «Ресторан».</p>
+${LIVE_CASE_GROUPS.map(
+    (g) =>
+      `<h2 id="${g.id}">${esc(clean(g.title))}</h2><p>${esc(clean(g.lead))}</p>${g.items
+        .map(
+          (c) =>
+            `<h3>${esc(clean(c.title))}</h3><p><img src="${c.img}" alt="${esc(clean(c.title))}" width="${c.w}" height="${c.h}" loading="lazy"></p><p>${esc(clean(c.text))}</p>`,
+        )
+        .join("")}`,
+  ).join("")}
+<p><a href="/uslugi">Услуги</a> · <a href="/blog">Блог</a> · <a href="/kalkulyatory">Калькуляторы</a></p>
+<p>Телефон: +7 925 006-86-48</p>`,
+});
+
+pages.push({
   route: "/pochitat",
   title: "Почитать о доставке: наши каналы и блог | agregatory.pro",
   description:
@@ -1184,6 +1206,7 @@ const crumbs = (route: string, title: string) => {
     "chek-listy": "Чек-листы",
     testy: "Тесты",
     pochitat: "Почитать",
+    keysy: "Живые кейсы",
     slovar: "Глоссарий",
     "sravnenie-agregatorov": "Сравнение агрегаторов",
     partnery: "Партнёры",
@@ -1283,6 +1306,7 @@ const ROUTE_CHUNKS: [RegExp, string][] = [
   [/^\/chek-listy$/, "Checklists"],
   [/^\/chek-listy\/.+/, "ChecklistPage"],
   [/^\/pochitat$/, "Read"],
+  [/^\/keysy$/, "LiveCases"],
   [/^\/slovar$/, "Glossary"],
   [/^\/slovar\/.+/, "GlossaryTerm"],
   [/^\/sravnenie-agregatorov$/, "PlayersCompare"],
@@ -1581,6 +1605,7 @@ const PRIORITY: Record<string, number> = {
   "/chek-listy": 0.8,
   "/testy": 0.8,
   "/pochitat": 0.8,
+  "/keysy": 0.9,
   "/partnery": 0.7,
   "/partneram": 0.5,
 };

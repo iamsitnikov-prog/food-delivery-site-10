@@ -29,6 +29,7 @@ const ReportsDecoder = lazy(() => import("./pages/ReportsDecoder"));
 const Checklists = lazy(() => import("./pages/Checklists"));
 const ChecklistPage = lazy(() => import("./pages/ChecklistPage"));
 const Read = lazy(() => import("./pages/Read"));
+const LiveCases = lazy(() => import("./pages/LiveCases"));
 const Glossary = lazy(() => import("./pages/Glossary"));
 const GlossaryTerm = lazy(() => import("./pages/GlossaryTerm"));
 const Payment = lazy(() => import("./pages/Payment"));
@@ -83,6 +84,7 @@ export const AppShell = ({ Router }: { Router: (p: { children: ReactNode }) => J
           <Route path="/chek-listy" element={<Checklists />} />
           <Route path="/chek-listy/:slug" element={<ChecklistPage />} />
           <Route path="/pochitat" element={<Read />} />
+          <Route path="/keysy" element={<LiveCases />} />
           <Route path="/slovar" element={<Glossary />} />
           <Route path="/slovar/:slug" element={<GlossaryTerm />} />
           <Route path="/sravnenie-agregatorov" element={<PlayersCompare />} />
