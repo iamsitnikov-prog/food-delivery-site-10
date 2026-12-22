@@ -180,7 +180,7 @@ const Contacts = () => {
             rel="noopener"
             className="inline-flex min-h-[24px] items-center hover:text-cream"
           >
-            Ресторанная система: сервисы для ресторана
+            Студия меню: обработка фото блюд
           </a>
         </nav>
         <span>© {new Date().getFullYear()} agregatory.pro</span>

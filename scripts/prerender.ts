@@ -217,7 +217,7 @@ const footerLinks = () => {
   return `<nav aria-label="Карта сайта">
 <h2>Услуги</h2><ul>${services}</ul>
 <h2>Города</h2><ul>${cities}</ul>
-<h2>Разделы сайта</h2><ul><li><a href="/">продвижение на Яндекс Еде</a></li>${useful}<li><a href="/uslugi">все услуги</a></li><li><a href="/goroda">все города</a></li><li><a href="/blog">блог</a></li><li><a href="/partnery">партнёры</a></li><li><a href="/privacy">политика конфиденциальности</a></li><li><a href="${STUDIO_URL}">Ресторанная система: сервисы для ресторана</a></li></ul>
+<h2>Разделы сайта</h2><ul><li><a href="/">продвижение на Яндекс Еде</a></li>${useful}<li><a href="/uslugi">все услуги</a></li><li><a href="/goroda">все города</a></li><li><a href="/blog">блог</a></li><li><a href="/partnery">партнёры</a></li><li><a href="/privacy">политика конфиденциальности</a></li><li><a href="${STUDIO_URL}">Студия меню: обработка фото блюд</a></li></ul>
 <p>agregatory.pro · Телефон: <a href="tel:+79250068648">+7 925 006-86-48</a></p>
 </nav>`;
 };
@@ -1675,10 +1675,8 @@ console.log(`Sitemap: ${sitemapRoutes.length} страниц`);
     `- [Тесты](${SITE}/testy)`,
     `- [Сравнение агрегаторов и конструкторов доставки](${SITE}/sravnenie-agregatorov)`,
     "",
-    "## Наш проект «Ресторанная система» (RestaurantOS)",
-    `- [${STUDIO.home.title}](${STUDIO_URL}): ${STUDIO.home.text}`,
+    "## Наш проект «Студия меню»",
     `- [${STUDIO.photo.title}](${STUDIO.photo.links[0].href}): ${STUDIO.photo.text} ${STUDIO.photo.note}`,
-    `- [${STUDIO.analytics.title}](${STUDIO.analytics.links[1].href}): ${STUDIO.analytics.text} ${STUDIO.analytics.note}`,
     "",
     "## Подробнее",
     `- [Полная версия для нейросетей: услуги, частые вопросы, кейсы](${SITE}/llms-full.txt)`,
@@ -1697,10 +1695,8 @@ console.log(`Sitemap: ${sitemapRoutes.length} страниц`);
     "## Кейсы",
     ...HOME_CASES.map((x) => `- ${x.name} (${x.city}): было ${x.before}, стало ${x.after}. ${clean(x.what)}`),
     "",
-    "## Наш проект «Ресторанная система» (RestaurantOS)",
-    `${STUDIO.home.title}: ${STUDIO_URL}. ${STUDIO.home.text}`,
+    "## Наш проект «Студия меню»",
     `${STUDIO.photo.title}: ${STUDIO.photo.links[0].href}. ${STUDIO.photo.text} ${STUDIO.photo.note}`,
-    `${STUDIO.analytics.title}: ${STUDIO.analytics.links[1].href}. ${STUDIO.analytics.text} ${STUDIO.analytics.note}`,
     "",
     "## Услуги подробно",
     ...svc.flatMap(({ p, url }) => [

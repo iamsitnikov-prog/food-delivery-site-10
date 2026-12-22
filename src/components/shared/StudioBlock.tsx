@@ -2,7 +2,7 @@ import Icon from "@/components/ui/icon";
 import { reachGoal } from "@/lib/metrika";
 import { STUDIO, STUDIO_NAME, type StudioKind } from "@/data/studio";
 
-/** Карточка нашего проекта «Ресторанная система». source: откуда клик (цель Метрики studio_click). */
+/** Карточка нашего проекта «Студия меню». source: откуда клик (цель Метрики studio_click). */
 const StudioBlock = ({ kind, source, className = "" }: { kind: StudioKind; source: string; className?: string }) => {
   const c = STUDIO[kind];
   return (

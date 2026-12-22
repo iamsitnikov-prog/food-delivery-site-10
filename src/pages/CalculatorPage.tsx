@@ -11,7 +11,6 @@ import LeadForm from "@/components/landing/LeadForm";
 import CrossLinks from "@/components/landing/CrossLinks";
 import TermsStrip from "@/components/glossary/TermsStrip";
 import { termsForRoute } from "@/lib/term-matcher";
-import StudioBlock from "@/components/shared/StudioBlock";
 import Contacts from "@/components/landing/Contacts";
 import Calculator from "@/components/calc/Calculator";
 import CompareCalc from "@/components/calc/CompareCalc";
@@ -143,10 +142,6 @@ const CalculatorPage = () => {
             </Accordion>
           </div>
         </div>
-      </section>
-
-      <section className="px-5 pb-11 md:px-14 md:pb-24">
-        <StudioBlock kind="analytics" source={`calc:${page.slug}`} />
       </section>
 
       <section className="px-5 pb-11 md:px-14 md:pb-24">

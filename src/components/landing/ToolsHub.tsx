@@ -76,7 +76,7 @@ const ToolsHub = () => {
             </Link>
           ))}
         </div>
-        <StudioBlock kind="home" source="home" className="mt-4" />
+        <StudioBlock kind="photo" source="home" className="mt-4" />
       </div>
     </section>
   );
