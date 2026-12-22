@@ -15,7 +15,7 @@ const VENDOR = S("nastroyka-vendora", "Настройка вендора", "Ме
 const MENU = S("sostavlenie-menyu", "Разработка меню для доставки", "До 200 блюд за 7 дней: отбор, описания, маржа и комбо");
 const PROEKT = S("proektnaya-rabota", "Проектная работа", "Запуск доставки, вторая кухня или свой менеджер за 1–3 месяца");
 const KURS = S("obuchenie-personala", "Курс для команды", "Научим смену работать с заказами без отмен и ошибок");
-const FOTO = S("fotokontent-dlya-menyu", "Фотоконтент для меню", "Съёмка и подготовка фото по требованиям сервиса");
+const FOTO = S("fotokontent-dlya-menyu", "Пакет фото блюд", "50 фото для карточек меню за 5 000 ₽");
 const SETI = S("zapusk-seti-restoranov", "Работа с сетями", "Единые стандарты для всех точек");
 
 const BY_SLUG: Record<string, PostService> = {
@@ -29,7 +29,8 @@ const BY_SLUG: Record<string, PostService> = {
   "otkryt-shaurmu-s-nulya": PROEKT,
   "kak-otkryt-kofeynyu-s-nulya": PROEKT,
   "menedzher-po-agregatoram": PROEKT,
-  "foto-blyud-dlya-agregatora": S("fotokontent-dlya-menyu", "Фотоконтент для меню", "Съёмка и подготовка фото по требованиям сервиса"),
+  "foto-blyud-dlya-agregatora": FOTO,
+  "fotograf-edy-dlya-restorana": FOTO,
   "samovyvoz-v-restorane": S("podklyuchenie-samovyvoza", "Подключение самовывоза", "Условия, время готовности и выдача"),
   "kak-snizit-otmeny-zakazov": S("rabota-s-otmenami", "Работа с отменами", "Разбор причин и процессы на кухне"),
   "stop-list-yandex-eda": S("rabota-s-otmenami", "Работа с отменами", "Разбор причин и процессы на кухне"),
@@ -104,7 +105,7 @@ const BY_SLUG: Record<string, PostService> = {
   "tochka-bezubytochnosti-restorana": KONSULT,
   "skvoznaya-konversiya-yandex-eda": FOTO,
   "dokumenty-dlya-dostavki-edy": PROEKT,
-  "modifikatory-v-menyu-dostavki": AUDIT,
+  "modifikatory-v-menyu-dostavki": FOTO,
   "inventarizatsiya-v-restorane": KONSULT,
   "logist-i-dispetcher-dostavki": PROEKT,
   "kuper-aktsii-i-prodvizhenie": PROEKT,
@@ -126,7 +127,7 @@ const BY_SLUG: Record<string, PostService> = {
   "kak-nanyat-povara": PROEKT,
   "dostavka-vo-vtorom-gorode": PROEKT,
   "zakupki-i-postavshchiki": MENU,
-  "dostavka-v-pekarne": MENU,
+  "dostavka-v-pekarne": FOTO,
   "franshiza-dostavki-edy": SETI,
 };
 
