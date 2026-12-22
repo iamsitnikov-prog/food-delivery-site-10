@@ -20,7 +20,6 @@ const Index = () => {
       <Hero />
       <Results />
       <Services />
-      <PromoSteps />
       <Pricing />
       <Extra />
       <Team />
@@ -29,6 +28,7 @@ const Index = () => {
       <FreeAudit />
       <LeadForm />
       <Faq />
+      <PromoSteps />
       <ToolsHub />
       <Contacts />
       <StickyCta />
