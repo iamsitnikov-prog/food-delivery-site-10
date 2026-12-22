@@ -26,8 +26,8 @@ export const INTERLINKS: Interlink[] = [
   // Статьи блога.
   post("сколько стоит продвижение", "skolko-stoit-prodvizhenie-na-yandex-ede"),
   post("стоимость продвижения", "skolko-stoit-prodvizhenie-na-yandex-ede"),
-  post("услуги по продвижению", "uslugi-po-prodvizheniyu-servisa-yandex-eda"),
-  post("раскрутк", "raskrutka-restorana-v-yandex-ede"),
+  post("услуги по продвижению", "agentstvo-po-prodvizheniyu-na-yandex-ede"),
+  post("раскрутк", "prodvizhenie-restorana-na-yandex-ede"),
   post("агентств", "agentstvo-po-prodvizheniyu-na-yandex-ede"),
   post("выходить на агрегатор", "stoit-li-restoranu-vyhodit-na-agregator"),
   post("сеть ресторанов", "set-restoranov-na-agregatore"),

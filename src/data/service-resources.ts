@@ -39,7 +39,6 @@ const CHECK = (slug: string, label: string, note: string): ResourceLink => ({
 
 export const SERVICE_RESOURCES: Record<string, ResourceLink[]> = {
   "podklyuchenie-k-yandex-ede": [
-    BLOG("yandex-eda-prodvizhenie-restorana-s-nulya", "Продвижение с нуля", "Чек-лист запуска на Яндекс Еде"),
     BLOG("pervyy-mesyats-na-yandex-ede", "Первый месяц на Яндекс Еде", "Что делать по неделям"),
     BLOG("kak-otkryt-dostavku-edy", "Как открыть доставку еды с нуля", "Модели, документы и расходы", "2026-10-15"),
     BLOG("dark-kitchen-kak-otkryt", "Дарк китчен", "Как запустить кухню только на доставку", "2026-10-15"),
@@ -66,7 +65,6 @@ export const SERVICE_RESOURCES: Record<string, ResourceLink[]> = {
   ],
   "audit-kabineta": [
     BLOG("oshibki-restoranov-na-agregatorah", "15 ошибок ресторанов на агрегаторах", "Что проверить у себя в первую очередь"),
-    BLOG("uslugi-po-prodvizheniyu-servisa-yandex-eda", "Услуги по продвижению в Яндекс Еде", "Что входит и как выбрать подрядчика"),
     BLOG("pochemu-net-zakazov-na-yandex-ede", "Почему нет заказов", "Частые причины и что проверить"),
     BLOG("razdely-lichnogo-kabineta-vendor", "Яндекс Еда Вендор: обзор кабинета", "Что смотреть в каждом разделе"),
     CHECK("proverka-kartochki", "Чек-лист проверки карточки", "Что смотрим при аудите"),
@@ -142,7 +140,6 @@ export const SERVICE_RESOURCES: Record<string, ResourceLink[]> = {
   ],
   "shtrafy-i-uderzhaniya": [
     BLOG("pretenziya-k-yandex-ede", "Претензия к Яндекс Еде", "Как составить и куда отправить", "2026-10-15"),
-    BLOG("shtrafy-po-oferte-kak-osporit", "Как оспорить штраф по оферте", "Основания и порядок спора"),
     BLOG("oferta-yandex-eda-razbor", "Разбор оферты и п. 14.7", "Как штрафы попадают в отчёт"),
     GLOSSARY("uderzhaniya", "Удержания", "За что сервис вычитает деньги"),
     GLOSSARY("oferta", "Оферта", "Где прописаны основания для штрафов"),
@@ -206,8 +203,6 @@ export const CITY_RESOURCES: ResourceLink[] = [
   },
   BLOG("kak-podklyuchit-restoran-k-yandex-ede", "Как подключить ресторан к Яндекс Еде", "Требования, документы и сроки"),
   BLOG("prodvizhenie-restorana-na-yandex-ede", "Продвижение ресторана в Яндекс Еде", "С чего начать"),
-  BLOG("uslugi-po-prodvizheniyu-servisa-yandex-eda", "Услуги по продвижению в Яндекс Еде", "Что входит и как выбрать подрядчика"),
-  BLOG("raskrutka-restorana-v-yandex-ede", "Раскрутка ресторана в Яндекс Еде", "Первые шаги и частые ошибки"),
   BLOG("kak-podnyat-reyting-na-yandex-ede", "Как поднять рейтинг на Яндекс Еде", "Что влияет на оценку и как её вернуть"),
   BLOG("set-restoranov-na-agregatore", "Сеть ресторанов на агрегаторе", "Как управлять всеми точками"),
 ];
