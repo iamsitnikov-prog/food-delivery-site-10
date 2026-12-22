@@ -23,6 +23,11 @@ export const INTERLINKS: Interlink[] = [
   page("обучение персонала", "/uslugi/obuchenie-personala", "svc-obuch"),
   page("специалист по Яндекс Еде", "/uslugi/spetsialist-po-yandex-ede", "svc-spets"),
   page("менеджер по Яндекс Еде", "/uslugi/spetsialist-po-yandex-ede", "svc-spets"),
+  // Упоминание статьи о меню ведёт на статью, а не на услугу.
+  post("статье о составлении меню для доставки", "kak-sostavit-menyu-dlya-dostavki"),
+  page("разработка меню", "/uslugi/sostavlenie-menyu", "svc-menu"),
+  page("меню для доставки", "/uslugi/sostavlenie-menyu", "svc-menu"),
+  page("меню под доставку", "/uslugi/sostavlenie-menyu", "svc-menu"),
   page("консультаци", "/uslugi/konsultatsiya-restoratora", "svc-konsult"),
 
   // Статьи блога.

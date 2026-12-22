@@ -12,8 +12,20 @@ const DRR = S("snizhenie-drr", "Снижение ДРР", "Ставки, акц�
 const ANALITIKA = S("analitika-i-otchetnost", "Аналитика и отчётность", "Покажем реальную прибыль и точки роста");
 const PODKL = S("podklyuchenie-k-yandex-ede", "Подключение к Яндекс Еде", "Анкета, договор, кабинет и меню — под ключ");
 const VENDOR = S("nastroyka-vendora", "Настройка вендора", "Меню, стоп-листы, зоны и график — и обучение команды");
+const MENU = S("sostavlenie-menyu", "Разработка меню для доставки", "До 200 блюд за 7 дней: отбор, описания, маржа и комбо");
+const PROEKT = S("proektnaya-rabota", "Проектная работа", "Запуск доставки, вторая кухня или свой менеджер за 1–3 месяца");
 
 const BY_SLUG: Record<string, PostService> = {
+  "natsenka-v-restorane": MENU,
+  "sebestoimost-blyuda": MENU,
+  "kak-uvelichit-sredniy-chek": MENU,
+  "kombo-v-yandex-ede": MENU,
+  "biznes-plan-dostavki-edy": PROEKT,
+  "skolko-stoit-otkryt-pitstseriyu": PROEKT,
+  "otkryt-sushi-dostavku": PROEKT,
+  "otkryt-shaurmu-s-nulya": PROEKT,
+  "kak-otkryt-kofeynyu-s-nulya": PROEKT,
+  "menedzher-po-agregatoram": PROEKT,
   "foto-blyud-dlya-agregatora": S("fotokontent-dlya-menyu", "Фотоконтент для меню", "Съёмка и подготовка фото по требованиям сервиса"),
   "samovyvoz-v-restorane": S("podklyuchenie-samovyvoza", "Подключение самовывоза", "Условия, время готовности и выдача"),
   "kak-snizit-otmeny-zakazov": S("rabota-s-otmenami", "Работа с отменами", "Разбор причин и процессы на кухне"),
@@ -21,8 +33,8 @@ const BY_SLUG: Record<string, PostService> = {
   "razdely-lichnogo-kabineta-vendor": VENDOR,
   "zony-dostavki-i-grafik-raboty": S("zony-i-grafik-dostavki", "Зоны и график доставки", "Радиус, стоимость по зонам, часы работы"),
   "moderatsiya-blyud-yandex-eda": S("moderatsiya-blyud", "Модерация блюд", "Подготовим карточки и разберём отклонённые"),
-  "opisanie-blyuda-dlya-agregatora": S("sostavlenie-menyu", "Создание меню", "Разделы, описания, вес, модификаторы и цены"),
-  "kak-sostavit-menyu-dlya-dostavki": S("sostavlenie-menyu", "Создание меню", "Разделы, описания, вес, модификаторы и цены"),
+  "opisanie-blyuda-dlya-agregatora": MENU,
+  "kak-sostavit-menyu-dlya-dostavki": MENU,
   "set-restoranov-na-agregatore": S("zapusk-seti-restoranov", "Работа с сетями", "Единые стандарты для всех точек"),
   "obuchenie-komandy-rabote-s-dostavkoy": S("obuchenie-personala", "Обучение персонала", "Курс для команды по работе с агрегатором"),
   "rezhim-vysokaya-nagruzka-yandex-eda": S("obuchenie-personala", "Обучение персонала", "Научим смену работать в пик без отмен"),
@@ -41,7 +53,7 @@ const BY_SLUG: Record<string, PostService> = {
   "podderzhka-yandex-edy-dlya-restoranov": KONSULT,
   "yandex-eda-integratsiya-iiko": VENDOR,
   "otchet-agenta-yandex-eda": ANALITIKA,
-  "dark-kitchen-kak-otkryt": PODKL,
+  "dark-kitchen-kak-otkryt": PROEKT,
   "pretenziya-k-yandex-ede": SHTRAFY,
   "yandex-eda-ne-rabotaet-chto-delat-restoranu": SHTRAFY,
   "yandex-vendor-vhod-v-lichnyy-kabinet": VENDOR,
@@ -75,7 +87,7 @@ const BY_TAG: Record<string, PostService> = {
   "обучение": S("obuchenie-personala", "Обучение персонала", "Курс для команды по работе с агрегатором"),
   "настройки": VENDOR,
   "кабинет": VENDOR,
-  "меню": S("sostavlenie-menyu", "Создание меню", "Разделы, описания, вес, модификаторы и цены"),
+  "меню": MENU,
   "контент": S("moderatsiya-blyud", "Модерация блюд", "Подготовим карточки и разберём отклонённые"),
   "выдача": AUDIT,
   "ошибки": AUDIT,

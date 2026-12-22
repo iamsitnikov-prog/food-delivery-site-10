@@ -233,8 +233,13 @@ const PAY_BY_SLUG: Record<string, string> = {
 };
 const serviceOfferLd = (p: { slug: string; kind: string; h1: string; description: string }) => {
   const prod = p.kind === "service" ? PAY_PRODUCTS.find((x) => x.code === PAY_BY_SLUG[p.slug]) : undefined;
-  if (!prod) return [];
   const url = `${SITE}/uslugi/${p.slug}`;
+  // Разовая услуга с твёрдой ценой, но без онлайн оплаты («от …» в разметку не ставим).
+  const fixed = p.slug === "sostavlenie-menyu" ? ONE_OFF_SERVICES.find((x) => x.to === "/uslugi/sostavlenie-menyu") : undefined;
+  if (!prod && !fixed) return [];
+  const offer = prod
+    ? { name: prod.title, price: String(prod.price), url: `${SITE}/oplata?usluga=${prod.code}` }
+    : { name: fixed!.name, price: fixed!.price.replace(/\D/g, ""), url };
   return [
     {
       "@context": "https://schema.org",
@@ -243,7 +248,7 @@ const serviceOfferLd = (p: { slug: string; kind: string; h1: string; description
       name: clean(p.h1),
       description: clean(p.description),
       url,
-      serviceType: prod.title,
+      serviceType: offer.name,
       areaServed: [
         { "@type": "Country", name: "Россия" },
         { "@type": "Country", name: "Казахстан" },
@@ -254,10 +259,10 @@ const serviceOfferLd = (p: { slug: string; kind: string; h1: string; description
       provider: { "@type": "Organization", name: "agregatory.pro", url: `${SITE}/`, telephone: "+7-925-006-86-48" },
       offers: {
         "@type": "Offer",
-        price: String(prod.price),
+        price: offer.price,
         priceCurrency: "RUB",
         availability: "https://schema.org/InStock",
-        url: `${SITE}/oplata?usluga=${prod.code}`,
+        url: offer.url,
         seller: { "@type": "Organization", name: `ИП Ситников Юрий Сергеевич`, taxID: SELLER_INN },
       },
     },
