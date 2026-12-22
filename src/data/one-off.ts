@@ -17,7 +17,7 @@ const paid = (code: string) => PAY_PRODUCTS.find((p) => p.code === code)!;
 export const ONE_OFF_SERVICES: OneOffService[] = [
   {
     name: "Продающее меню для доставки",
-    note: "до 200 блюд за 10 рабочих дней: отбор, разделы, описания, маржа, комбо, загрузка и модерация",
+    note: "до 200 блюд за 7 дней: отбор, разделы, описания, маржа, комбо, загрузка и модерация",
     price: "50 000 ₽",
     period: "разово",
     to: "/uslugi/sostavlenie-menyu",
