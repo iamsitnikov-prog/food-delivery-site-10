@@ -30,7 +30,7 @@ export const PAY_PRODUCTS: PayProduct[] = [
     code: "audit",
     title: "Аудит ресторана на агрегаторе",
     short: "аудит ресторана",
-    price: 30000,
+    price: 10000,
     note: "разбор кабинета и витрины, отчёт с рекомендациями",
     icon: "ClipboardCheck",
   },
