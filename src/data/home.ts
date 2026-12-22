@@ -51,6 +51,8 @@ export const HOME_SERVICES = [
 export const HOME_SERVICE_LINKS = [
   { to: "/uslugi/audit-kabineta", label: "аудит ресторана в Яндекс Еде" },
   { to: "/uslugi/nastroyka-vendora", label: "настройка вендора Яндекс Еды" },
+  { to: "/blog/yandex-vendor-vhod-v-lichnyy-kabinet", label: "вход в Яндекс Вендор" },
+  { to: "/blog/podderzhka-yandex-edy-dlya-restoranov", label: "телефон поддержки Яндекс Еды" },
   { to: "/uslugi/spetsialist-po-yandex-ede", label: "специалист по Яндекс Еде" },
   { to: "/uslugi/konsultatsiya-restoratora", label: "консультация по Яндекс Еде" },
   { to: "/uslugi/povyshenie-reytinga", label: "повышение рейтинга ресторана" },
