@@ -9,7 +9,7 @@ export const SELLER_INN = "632509481120";
 export const SELLER_OGRNIP = "325632700100793";
 
 export type PayProduct = {
-  code: "konsultaciya" | "audit" | "kurs-komandy";
+  code: "konsultaciya" | "tri-konsultacii" | "audit" | "menyu" | "kurs-komandy";
   title: string;
   short: string;
   price: number; // 0 — сумму вводит клиент
@@ -22,9 +22,25 @@ export const PAY_PRODUCTS: PayProduct[] = [
     code: "konsultaciya",
     title: "Консультация по доставке на агрегаторах, 60 минут",
     short: "консультация",
-    price: 20000,
+    price: 10000,
     note: "60 минут онлайн, запись и резюме встречи",
     icon: "PhoneCall",
+  },
+  {
+    code: "tri-konsultacii",
+    title: "Три консультации по доставке на агрегаторах",
+    short: "три консультации",
+    price: 30000,
+    note: "три встречи по 60 минут за месяц, план после каждой и ответы в чате между ними",
+    icon: "MessagesSquare",
+  },
+  {
+    code: "menyu",
+    title: "Разработка меню для доставки, до 200 блюд",
+    short: "продающее меню для доставки",
+    price: 50000,
+    note: "до 200 блюд за 7 дней: отбор, разделы, описания, маржа, комбо, загрузка и модерация",
+    icon: "UtensilsCrossed",
   },
   {
     code: "audit",

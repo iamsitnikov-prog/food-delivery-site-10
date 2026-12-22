@@ -229,17 +229,14 @@ const pages: Page[] = [];
 const PAY_BY_SLUG: Record<string, string> = {
   "audit-kabineta": "audit",
   "konsultatsiya-restoratora": "konsultaciya",
+  "sostavlenie-menyu": "menyu",
   "obuchenie-personala": "kurs-komandy",
 };
 const serviceOfferLd = (p: { slug: string; kind: string; h1: string; description: string }) => {
   const prod = p.kind === "service" ? PAY_PRODUCTS.find((x) => x.code === PAY_BY_SLUG[p.slug]) : undefined;
   const url = `${SITE}/uslugi/${p.slug}`;
-  // Разовая услуга с твёрдой ценой, но без онлайн оплаты («от …» в разметку не ставим).
-  const fixed = p.slug === "sostavlenie-menyu" ? ONE_OFF_SERVICES.find((x) => x.to === "/uslugi/sostavlenie-menyu") : undefined;
-  if (!prod && !fixed) return [];
-  const offer = prod
-    ? { name: prod.title, price: String(prod.price), url: `${SITE}/oplata?usluga=${prod.code}` }
-    : { name: fixed!.name, price: fixed!.price.replace(/\D/g, ""), url };
+  if (!prod) return [];
+  const offer = { name: prod.title, price: String(prod.price), url: `${SITE}/oplata?usluga=${prod.code}` };
   return [
     {
       "@context": "https://schema.org",
@@ -960,7 +957,7 @@ pages.push({
   route: "/oplata",
   title: "Оплата услуг онлайн картой и СБП | agregatory.pro",
   description:
-    "Оплатите консультацию, аудит ресторана на агрегаторе или курс для команды банковской картой или через СБП. Чек придёт на почту, свяжемся в течение рабочего дня.",
+    "Оплатите консультацию, аудит ресторана, меню для доставки или курс для команды банковской картой или через СБП. Чек придёт на почту, свяжемся в течение рабочего дня.",
   body: `<h1>Оплата услуг картой или через СБП</h1>
 <p>Онлайн оплата для физических лиц. Выберите услугу и заполните данные. Оплата проходит на защищённой странице ЮKassa, кассовый чек придёт на почту. После оплаты свяжемся с вами в течение рабочего дня.</p>
 <p>Ресторанам, ИП и компаниям выставляем счёт и заключаем договор: оплата на расчётный счёт. <a href="/#lead">Запросить счёт</a></p>

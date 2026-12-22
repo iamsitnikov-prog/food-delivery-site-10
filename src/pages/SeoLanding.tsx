@@ -27,6 +27,7 @@ import usePayEnabled from "@/hooks/use-pay-enabled";
 const PAY_BY_SLUG: Record<string, string> = {
   "audit-kabineta": "audit",
   "konsultatsiya-restoratora": "konsultaciya",
+  "sostavlenie-menyu": "menyu",
   "obuchenie-personala": "kurs-komandy",
 };
 
@@ -384,6 +385,7 @@ const SeoLanding = () => {
       {/* На странице города город в форме подставляется сам; на страницах стран не подставляем. */}
       <LeadForm
         key={page.slug}
+        service={page.kind === "service" ? page.navLabel : ""}
         defaultCity={
           page.kind === "city" && !["Казахстан", "Беларусь", "Узбекистан", "Армения"].includes(page.navLabel) ? page.navLabel : ""
         }

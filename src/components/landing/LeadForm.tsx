@@ -83,7 +83,8 @@ const ChipGroup = ({
 );
 
 // defaultCity: на страницах городов город подставляется сам, посетитель может его поправить.
-const LeadForm = ({ defaultCity = "" }: { defaultCity?: string }) => {
+// service: название услуги со страницы услуги, уходит в начало комментария заявки.
+const LeadForm = ({ defaultCity = "", service = "" }: { defaultCity?: string; service?: string }) => {
   const ref = useReveal<HTMLElement>();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -147,6 +148,7 @@ const LeadForm = ({ defaultCity = "" }: { defaultCity?: string }) => {
           onYandex,
           points,
           comment: [
+            service && `Услуга: ${service}`,
             onYandex && `На Яндекс Еде: ${onYandex}`,
             points && `Точек: ${points}`,
             comment.trim(),
