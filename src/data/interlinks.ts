@@ -9,6 +9,8 @@ const page = (phrase: string, to: string, slug: string): Interlink => ({ phrase,
 
 export const INTERLINKS: Interlink[] = [
   // Ссылки на услуги — длинные фразы, стоят первыми, чтобы выигрывать у коротких.
+  page("продвижение на Яндекс Еде", "/", "home-prodvizhenie"),
+  page("продвижения на Яндекс Еде", "/", "home-prodvizhenie"),
   page("аудит кабинета", "/uslugi/audit-kabineta", "svc-audit"),
   page("аудит ресторана", "/uslugi/audit-kabineta", "svc-audit"),
   page("настройка вендора", "/uslugi/nastroyka-vendora", "svc-vendor"),

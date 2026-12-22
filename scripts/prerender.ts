@@ -40,7 +40,7 @@ import { GLOSSARY, GLOSSARY_LETTERS, getTerm } from "../src/data/glossary";
 import { anchorId, buildToc } from "../src/lib/term-anchors";
 import { PEOPLE } from "../src/data/team";
 import { PEOPLE as TEAM_PEOPLE, COURSE as TEAM_COURSE } from "../src/data/team";
-import { HOME_PLANS, HOME_STATS, HOME_CASES, HOME_FAQ } from "../src/data/home";
+import { HOME_PLANS, HOME_PROMO, HOME_STATS, HOME_CASES, HOME_FAQ } from "../src/data/home";
 import {
   getCta,
   getExpertIndex,
@@ -216,7 +216,7 @@ const footerLinks = () => {
   return `<nav aria-label="Карта сайта">
 <h2>Услуги</h2><ul>${services}</ul>
 <h2>Города</h2><ul>${cities}</ul>
-<h2>Разделы сайта</h2><ul>${useful}<li><a href="/uslugi">все услуги</a></li><li><a href="/goroda">все города</a></li><li><a href="/blog">блог</a></li><li><a href="/partnery">партнёры</a></li><li><a href="/privacy">политика конфиденциальности</a></li><li><a href="${STUDIO_URL}">Ресторанная система: сервисы для ресторана</a></li></ul>
+<h2>Разделы сайта</h2><ul><li><a href="/">продвижение на Яндекс Еде</a></li>${useful}<li><a href="/uslugi">все услуги</a></li><li><a href="/goroda">все города</a></li><li><a href="/blog">блог</a></li><li><a href="/partnery">партнёры</a></li><li><a href="/privacy">политика конфиденциальности</a></li><li><a href="${STUDIO_URL}">Ресторанная система: сервисы для ресторана</a></li></ul>
 <p>agregatory.pro · Телефон: <a href="tel:+79250068648">+7 925 006-86-48</a></p>
 </nav>`;
 };
@@ -1454,7 +1454,7 @@ pages.push({
   route: "/",
   // Длина под выдачу: заголовок до 65 символов, описание до 160 —
   // иначе поисковик обрезает хвост многоточием.
-  title: "Продвижение ресторана в Яндекс Еде и Деливери | agregatory.pro",
+  title: "Продвижение ресторанов на Яндекс Еде под ключ | agregatory.pro",
   description:
     "Продвижение на Яндекс Еде под ключ: подключаем и ведём рестораны, настраиваем вендор, меню, акции и рейтинг. Первый заказ максимум через 7 дней.",
   jsonLd: [
@@ -1469,7 +1469,7 @@ pages.push({
     },
   ],
   body: `<h1>Продвижение ресторана в Яндекс Еде</h1>
-<p>Заказы и выручка на Яндекс Еде уже за 7 дней. Настраиваем вендор, акции, продвижение и лояльность, обучаем персонал. Первый заказ — максимум через 7 дней.</p>
+<p>Продвижение на Яндекс Еде под ключ: вендор, меню, акции, реклама и обучение персонала. Заказы и выручка уже за 7 дней.</p>
 
 <h2 id="services">Наши услуги</h2>
 <p>Продвижение на Яндекс Еде под ключ: полный цикл запуска и продвижения вашего ресторана в доставке, от регистрации до лояльности гостей.</p>
@@ -1482,6 +1482,14 @@ ${HOME_SERVICES.map(
     (sp) => `<a href="/uslugi/${sp.slug}">${esc(clean(sp.navLabel))}</a>`,
   ).join(" · ")}</p>
 <p>${HOME_SERVICE_LINKS.map((l) => `<a href="${l.to}">${esc(clean(l.label))}</a>`).join(" · ")}</p>
+
+<h2 id="prodvizhenie">Продвижение на Яндекс Еде</h2>
+<p>${esc(clean(HOME_PROMO.lead))}</p>
+${HOME_PROMO.steps.map(
+    (s) => `<h3>${esc(clean(s.when))}: ${esc(clean(s.title))}</h3>
+<p>${esc(clean(s.text))}</p>
+<p>${s.links.map((l) => `<a href="${l.to}">${esc(clean(l.label))}</a>`).join(" · ")}</p>`,
+  ).join("\n")}
 
 <h2>Почему с нами выгодно</h2>
 <ul>${HOME_ADVANTAGES.map(

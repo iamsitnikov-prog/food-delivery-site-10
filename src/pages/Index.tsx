@@ -1,6 +1,7 @@
 import Hero from "@/components/landing/Hero";
 import Services from "@/components/landing/Services";
 import Results from "@/components/landing/Results";
+import PromoSteps from "@/components/landing/PromoSteps";
 import Pricing from "@/components/landing/Pricing";
 import Extra from "@/components/landing/Extra";
 import FreeAudit from "@/components/landing/FreeAudit";
@@ -19,6 +20,7 @@ const Index = () => {
       <Hero />
       <Results />
       <Services />
+      <PromoSteps />
       <Pricing />
       <Extra />
       <Team />

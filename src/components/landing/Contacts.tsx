@@ -132,6 +132,12 @@ const Contacts = () => {
           agregatory<span className="font-normal text-cream-muted">.pro</span>
         </a>
         <nav className="flex flex-wrap gap-x-6 gap-y-2.5">
+          <Link
+            to="/"
+            className="inline-flex min-h-[24px] items-center hover:text-cream"
+          >
+            продвижение на Яндекс Еде
+          </Link>
           {USEFUL_LINKS.map((l) => (
             <a
               key={l.href}
