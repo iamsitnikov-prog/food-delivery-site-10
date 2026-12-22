@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import type { PostBlock } from "@/data/post-index";
 import Icon from "@/components/ui/icon";
+import StudioBlock from "@/components/shared/StudioBlock";
 import { INTERLINKS } from "@/data/interlinks";
 import { partnerGoByUrl } from "@/data/partners";
 
@@ -169,6 +170,9 @@ const PostBody = ({ blocks, slug = "" }: { blocks: PostBlock[]; slug?: string })
             </div>
           </aside>
         );
+
+      if (b.type === "studio")
+        return <StudioBlock key={i} kind={b.kind} source={`blog-text:${slug}`} className="mt-8" />;
 
       if (b.type === "partner")
         return (

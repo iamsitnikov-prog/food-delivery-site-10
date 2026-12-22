@@ -12,6 +12,8 @@ export type PostBlock =
   | { type: "steps"; title?: string; items: { title: string; text?: string }[] }
   /** Плашка с одной крупной цифрой и пояснением. */
   | { type: "stat"; value: string; text: string }
+  /** Карточка нашего проекта «Ресторанная система» в середине статьи (тексты в data/studio.ts). */
+  | { type: "studio"; kind: "photo" | "analytics" | "home" }
   | { type: "partner"; name: string; url: string; text: string; cta?: string; promo?: string }
   /** Предложение своей услуги внутри статьи: внутренняя ссылка, без «инструмента партнёра». */
   | { type: "offer"; title: string; text: string; url: string; cta: string; telegram?: boolean };

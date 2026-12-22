@@ -3,6 +3,7 @@ import { SELLER_INN, SELLER_OGRNIP } from "@/data/payments";
 import { CITY_PAGES } from "@/data/seo-cities";
 import { SERVICE_PAGES } from "@/data/seo-services";
 import Icon from "@/components/ui/icon";
+import { STUDIO_URL } from "@/data/studio";
 import { NAV, USEFUL_LINKS } from "./Header";
 
 const CONTACTS = [
@@ -167,6 +168,14 @@ const Contacts = () => {
           >
             оплата услуг
           </Link>
+          <a
+            href={STUDIO_URL}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex min-h-[24px] items-center hover:text-cream"
+          >
+            Ресторанная система: сервисы для ресторана
+          </a>
         </nav>
         <span>© {new Date().getFullYear()} agregatory.pro</span>
       </div>

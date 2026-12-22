@@ -1,6 +1,7 @@
 import { SWIPE, SWIPE_ITEM } from "./swipe";
 import { Link } from "react-router-dom";
 import Icon from "@/components/ui/icon";
+import StudioBlock from "@/components/shared/StudioBlock";
 import useReveal from "@/hooks/use-reveal";
 
 // Один компактный блок вместо четырёх отдельных (тест, разбор отчётов,
@@ -75,6 +76,7 @@ const ToolsHub = () => {
             </Link>
           ))}
         </div>
+        <StudioBlock kind="home" source="home" className="mt-4" />
       </div>
     </section>
   );

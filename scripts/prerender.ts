@@ -48,6 +48,7 @@ import {
   getMiniCalc,
 } from "../src/data/term-sidebar";
 import { termDescription, termTitle } from "../src/lib/term-seo";
+import { STUDIO, STUDIO_NAME, STUDIO_URL } from "../src/data/studio";
 import { getServiceResources } from "../src/data/service-resources";
 import { AGGREGATORS, SCENARIOS, CONCLUSIONS } from "../src/data/comparison";
 import {
@@ -159,6 +160,11 @@ const blocksToText = (blocks: any[]): string => {
       case "offer":
         out.push(`<p><strong>${esc(clean(b.title))}</strong> ${esc(clean(b.text))} <a href="${esc(b.url.startsWith("/") ? SITE + b.url : b.url)}">${esc(clean(b.cta))}</a></p>`);
         break;
+      case "studio": {
+        const c = STUDIO[b.kind as keyof typeof STUDIO];
+        out.push(`<p><strong>${esc(STUDIO_NAME)}. ${esc(c.title)}.</strong> ${esc(c.text)} ${esc(c.note)} ${c.links.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join(", ")}</p>`);
+        break;
+      }
       case "partner":
         out.push(`<p>${esc(clean(b.text))} <a href="${esc(b.url)}" rel="nofollow">${esc(clean(b.name))}</a></p>`);
         break;
@@ -210,7 +216,7 @@ const footerLinks = () => {
   return `<nav aria-label="Карта сайта">
 <h2>Услуги</h2><ul>${services}</ul>
 <h2>Города</h2><ul>${cities}</ul>
-<h2>Разделы сайта</h2><ul>${useful}<li><a href="/uslugi">все услуги</a></li><li><a href="/goroda">все города</a></li><li><a href="/blog">блог</a></li><li><a href="/partnery">партнёры</a></li><li><a href="/privacy">политика конфиденциальности</a></li></ul>
+<h2>Разделы сайта</h2><ul>${useful}<li><a href="/uslugi">все услуги</a></li><li><a href="/goroda">все города</a></li><li><a href="/blog">блог</a></li><li><a href="/partnery">партнёры</a></li><li><a href="/privacy">политика конфиденциальности</a></li><li><a href="${STUDIO_URL}">Ресторанная система: сервисы для ресторана</a></li></ul>
 <p>agregatory.pro · Телефон: <a href="tel:+79250068648">+7 925 006-86-48</a></p>
 </nav>`;
 };
@@ -1656,6 +1662,11 @@ console.log(`Sitemap: ${sitemapRoutes.length} страниц`);
     `- [Тесты](${SITE}/testy)`,
     `- [Сравнение агрегаторов и конструкторов доставки](${SITE}/sravnenie-agregatorov)`,
     "",
+    "## Наш проект «Ресторанная система» (RestaurantOS)",
+    `- [${STUDIO.home.title}](${STUDIO_URL}): ${STUDIO.home.text}`,
+    `- [${STUDIO.photo.title}](${STUDIO.photo.links[0].href}): ${STUDIO.photo.text} ${STUDIO.photo.note}`,
+    `- [${STUDIO.analytics.title}](${STUDIO.analytics.links[1].href}): ${STUDIO.analytics.text} ${STUDIO.analytics.note}`,
+    "",
     "## Подробнее",
     `- [Полная версия для нейросетей: услуги, частые вопросы, кейсы](${SITE}/llms-full.txt)`,
     "",
@@ -1672,6 +1683,11 @@ console.log(`Sitemap: ${sitemapRoutes.length} страниц`);
     ...HOME_FAQ.flatMap((x) => [`### ${clean(x.q)}`, clean(x.a), ""]),
     "## Кейсы",
     ...HOME_CASES.map((x) => `- ${x.name} (${x.city}): было ${x.before}, стало ${x.after}. ${clean(x.what)}`),
+    "",
+    "## Наш проект «Ресторанная система» (RestaurantOS)",
+    `${STUDIO.home.title}: ${STUDIO_URL}. ${STUDIO.home.text}`,
+    `${STUDIO.photo.title}: ${STUDIO.photo.links[0].href}. ${STUDIO.photo.text} ${STUDIO.photo.note}`,
+    `${STUDIO.analytics.title}: ${STUDIO.analytics.links[1].href}. ${STUDIO.analytics.text} ${STUDIO.analytics.note}`,
     "",
     "## Услуги подробно",
     ...svc.flatMap(({ p, url }) => [

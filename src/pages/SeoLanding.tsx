@@ -7,6 +7,8 @@ import LeadForm from "@/components/landing/LeadForm";
 import CrossLinks from "@/components/landing/CrossLinks";
 import RelatedPartners from "@/components/RelatedPartners";
 import { partnerSectionsForService } from "@/data/partner-crosslinks";
+import StudioBlock from "@/components/shared/StudioBlock";
+import { studioForService } from "@/data/studio";
 import Contacts from "@/components/landing/Contacts";
 import ChannelsBlock from "@/components/shared/ChannelsBlock";
 import CityCaseBlock from "@/components/seo/CityCaseBlock";
@@ -331,6 +333,12 @@ const SeoLanding = () => {
       <FaqSection items={page.faq} title={["вопросы", "и ответы"]} />
 
       <ResourceLinks slug={page.slug} kind={page.kind} />
+
+      {page.kind === "service" && studioForService(page.slug) && (
+        <section className="px-5 pb-11 md:px-14 md:pb-20">
+          <StudioBlock kind={studioForService(page.slug)!} source={`uslugi:${page.slug}`} />
+        </section>
+      )}
 
       {page.kind === "service" && (
         <RelatedPartners sections={partnerSectionsForService(page.slug)} className="px-5 pb-11 md:px-14 md:pb-20" />

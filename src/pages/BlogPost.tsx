@@ -13,6 +13,8 @@ import PostBody from "@/components/blog/PostBody";
 import PostAuthor from "@/components/blog/PostAuthor";
 import PostFeedback from "@/components/blog/PostFeedback";
 import ChannelsBlock from "@/components/shared/ChannelsBlock";
+import StudioBlock from "@/components/shared/StudioBlock";
+import { studioForPost } from "@/data/studio";
 import { serviceForPost } from "@/data/post-services";
 import RelatedPartners from "@/components/RelatedPartners";
 import { partnerSectionsForPost } from "@/data/partner-crosslinks";
@@ -244,6 +246,11 @@ const BlogPost = () => {
                     <Icon name="ArrowUpRight" size={22} className="shrink-0 text-foreground/60 transition-colors group-hover:text-foreground" />
                   </Link>
                 );
+              })()}
+              {(() => {
+                // Если карточка уже стоит в тексте статьи, внизу её не повторяем.
+                const kind = post.blocks.some((b) => b.type === "studio") ? undefined : studioForPost(post.slug, post.tag);
+                return kind ? <StudioBlock kind={kind} source={`blog:${post.slug}`} className="mt-6" /> : null;
               })()}
               <RelatedPartners sections={partnerSectionsForPost(post.slug, post.tag)} className="mt-10" narrow />
               <div className="mt-8">

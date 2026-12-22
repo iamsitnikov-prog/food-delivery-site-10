@@ -660,6 +660,13 @@ export type UsefulSite = {
 
 export const USEFUL_SITES: UsefulSite[] = [
   {
+    name: "Ресторанная система: сервисы для ресторана",
+    url: "https://studio.resos.space/",
+    icon: "Sparkles",
+    category: "наш проект",
+    text: "Обработка фото блюд для меню и доставки в едином стиле, первые 3 карточки бесплатно. Аналитика прибыли в Яндекс Еде и выгрузка меню в Excel в разработке.",
+  },
+  {
     name: "Справка для партнёров Яндекс Еды",
     url: "https://yandex.com/support/eda-vendor-ru/ru/",
     icon: "BookOpen",
