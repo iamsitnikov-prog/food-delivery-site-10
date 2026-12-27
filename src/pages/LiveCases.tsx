@@ -69,7 +69,7 @@ const LiveCasesPage = () => {
           </p>
           <p className="mt-3 max-w-[680px] text-[max(12px,0.92em)] leading-snug text-muted-foreground">
             Красная обводка добавлена нами, цифры не менялись. Там, где ресторан нельзя называть,
-            вместо названия стоит «Ресторан».
+            название размыто.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             {LIVE_CASE_GROUPS.map((g) => (
