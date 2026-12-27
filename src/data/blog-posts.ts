@@ -19,10 +19,12 @@ import { WS_LAUNCH_POSTS } from "./posts/ws-launch";
 import { WS_OPS_POSTS } from "./posts/ws-ops";
 import { WINTER_POSTS } from "./posts/winter";
 import { SPRING_POSTS } from "./posts/spring";
+import { PHOTO_AI_POSTS } from "./posts/photo-ai";
 
 export type { PostBlock, BlogPost } from "./blog-types";
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...PHOTO_AI_POSTS,
   ...WINTER_POSTS,
   ...SPRING_POSTS,
   ...WS_ECONOMY_POSTS,

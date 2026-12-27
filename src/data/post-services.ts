@@ -30,6 +30,7 @@ const BY_SLUG: Record<string, PostService> = {
   "kak-otkryt-kofeynyu-s-nulya": PROEKT,
   "menedzher-po-agregatoram": PROEKT,
   "foto-blyud-dlya-agregatora": FOTO,
+  "obrabotka-foto-blyud-neyrosetyu": FOTO,
   "fotograf-edy-dlya-restorana": FOTO,
   "samovyvoz-v-restorane": S("podklyuchenie-samovyvoza", "Подключение самовывоза", "Условия, время готовности и выдача"),
   "kak-snizit-otmeny-zakazov": S("rabota-s-otmenami", "Работа с отменами", "Разбор причин и процессы на кухне"),
