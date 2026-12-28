@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
 import Icon from "@/components/ui/icon";
 import { toast } from "@/hooks/use-toast";
 import { reachGoal } from "@/lib/metrika";
@@ -9,7 +11,7 @@ import type { ChecklistPage } from "@/data/checklists";
 const LEAD_URL = "/api/lead.php";
 const UNLOCK_KEY = "checklist-unlocked";
 
-type Errors = Partial<Record<"name" | "phone", string>>;
+type Errors = Partial<Record<"name" | "phone" | "agree", string>>;
 
 const formatPhone = (raw: string) => {
   let d = raw.replace(/\D/g, "");
@@ -42,6 +44,7 @@ const ChecklistDownload = ({ page }: { page: ChecklistPage }) => {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [agree, setAgree] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [loading, setLoading] = useState(false);
   const [trap, setTrap] = useState("");
@@ -58,6 +61,7 @@ const ChecklistDownload = ({ page }: { page: ChecklistPage }) => {
     const e: Errors = {};
     if (name.trim().length < 2) e.name = "Как к вам обращаться?";
     if (phone.replace(/\D/g, "").length !== 11) e.phone = "Введите номер полностью";
+    if (!agree) e.agree = "Нужно согласие на обработку данных";
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -199,6 +203,32 @@ const ChecklistDownload = ({ page }: { page: ChecklistPage }) => {
         </div>
       </div>
 
+      <label
+        htmlFor="checklist-agree"
+        className="mt-4 flex cursor-pointer select-none items-start gap-3 text-[max(12px,0.86em)] leading-snug text-cream"
+      >
+        <Checkbox
+          id="checklist-agree"
+          aria-label="Согласие на обработку персональных данных"
+          checked={agree}
+          onCheckedChange={(v) => setAgree(v === true)}
+          className="mt-0.5 size-5 shrink-0 border-cream/40 data-[state=checked]:border-brand data-[state=checked]:bg-brand data-[state=checked]:text-foreground"
+        />
+        <span>
+          Согласен на обработку персональных данных и&nbsp;с&nbsp;
+          <Link
+            to="/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="text-brand underline underline-offset-2"
+          >
+            политикой конфиденциальности
+          </Link>
+        </span>
+      </label>
+      {errors.agree && <p className="mt-1 text-[max(12px,0.8em)] text-red-300">{errors.agree}</p>}
+
       <button
         type="submit"
         disabled={loading}
@@ -208,9 +238,7 @@ const ChecklistDownload = ({ page }: { page: ChecklistPage }) => {
         <Icon name="Download" size={17} />
       </button>
 
-      <p className="mt-3 text-[max(12px,0.78em)] leading-snug text-cream-muted">
-        Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Мы не рассылаем спам.
-      </p>
+      <p className="mt-3 text-[max(12px,0.78em)] leading-snug text-cream-muted">Мы не рассылаем спам.</p>
     </form>
   );
 };
