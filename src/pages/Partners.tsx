@@ -5,6 +5,7 @@ import Header from "@/components/landing/Header";
 import LeadForm from "@/components/landing/LeadForm";
 import CrossLinks from "@/components/landing/CrossLinks";
 import Contacts from "@/components/landing/Contacts";
+import NewYearGreeting from "@/components/landing/NewYearGreeting";
 import useSeo from "@/hooks/use-seo";
 import { useEffect, useRef, useState } from "react";
 import { PARTNERS, PARTNER_SECTIONS, USEFUL_SITES, ALL_RUSSIA, PARTNER_CITIES, isInPartnerSection } from "@/data/partners";
@@ -81,6 +82,8 @@ const PartnersPage = () => {
           </p>
         </section>
       </div>
+
+      <NewYearGreeting className="pb-10 md:pb-16" />
 
       <section className="px-5 pb-11 md:px-14 md:pb-24">
         <div className="hidden md:block mb-8 md:mb-10">

@@ -13,11 +13,13 @@ import Faq from "@/components/landing/Faq";
 import LeadForm from "@/components/landing/LeadForm";
 import Contacts from "@/components/landing/Contacts";
 import ToolsHub from "@/components/landing/ToolsHub";
+import NewYearGreeting from "@/components/landing/NewYearGreeting";
 
 const Index = () => {
   return (
     <main className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <Hero />
+      <NewYearGreeting className="pb-10 pt-10 md:pb-10 md:pt-16" />
       <Results />
       <Services />
       <Pricing />
